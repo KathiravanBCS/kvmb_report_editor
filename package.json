@@ -1,0 +1,128 @@
+{
+  "name": "kvmb-report-editor",
+  "version": "0.1.0",
+  "description": "Word-style paginated report editor for React: RoosterJS + Mantine UI, with Word import/export, Gotenberg PDF and ExcelJS spreadsheets.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KathiravanBCS/kvmb_report_editor.git"
+  },
+  "keywords": [
+    "rich-text-editor",
+    "roosterjs",
+    "mantine",
+    "react",
+    "docx",
+    "word",
+    "pdf",
+    "gotenberg",
+    "exceljs",
+    "xlsx"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./word": {
+      "types": "./dist/types/word/index.d.ts",
+      "import": "./dist/word.js"
+    },
+    "./pdf": {
+      "types": "./dist/types/pdf/index.d.ts",
+      "import": "./dist/pdf.js"
+    },
+    "./excel": {
+      "types": "./dist/types/excel/index.d.ts",
+      "import": "./dist/excel.js"
+    },
+    "./server": {
+      "types": "./dist/types/server/index.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite --config docs/vite.config.ts",
+    "docs:build": "vite build --config docs/vite.config.ts",
+    "docs:preview": "vite preview --config docs/vite.config.ts",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/finish-types.mjs",
+    "export-server": "node examples/export-server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.65.0",
+    "css-tree": "^3.2.1",
+    "docx": "^9.24.0",
+    "docx-preview": "^0.4.1",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.4",
+    "file-saver": "^2.0.5",
+    "jszip": "^3.10.2",
+    "roosterjs-content-model-api": "^9.64.0",
+    "roosterjs-content-model-core": "^9.64.0",
+    "roosterjs-content-model-dom": "^9.64.0",
+    "roosterjs-content-model-plugins": "^9.64.0",
+    "roosterjs-content-model-types": "^9.64.0"
+  },
+  "devDependencies": {
+    "@mantine/code-highlight": "^8.3.18",
+    "@mantine/core": "^8.3.18",
+    "@mantine/hooks": "^8.3.18",
+    "@mantine/modals": "^8.3.18",
+    "@mantine/notifications": "^8.3.18",
+    "@types/css-tree": "^3.2.0",
+    "@types/file-saver": "^2.0.7",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "highlight.js": "^11.13.0",
+    "jsdom": "^28.1.0",
+    "puppeteer-core": "^26.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9.3",
+    "undici": "^7.30.5",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "peerDependencies": {
+    "@mantine/core": "^8.3.0",
+    "@mantine/hooks": "^8.3.0",
+    "@mantine/modals": "^8.3.0",
+    "@mantine/notifications": "^8.3.0",
+    "jsdom": ">=26",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "undici": ">=7"
+  },
+  "peerDependenciesMeta": {
+    "jsdom": {
+      "optional": true
+    },
+    "undici": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,2918 @@
+.kvmb-ae-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+    background: var(--mantine-color-body);
+    font-synthesis: weight style;
+}
+
+.kvmb-ae-shell-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--mantine-color-body);
+}
+
+body.kvmb-ae-fullscreen-open .top-bar {
+    display: none;
+}
+
+.kvmb-ae-ribbon {
+    position: relative;
+    border-bottom: 1px solid var(--mantine-color-gray-3);
+    background: var(--mantine-color-gray-0);
+}
+
+/* The quick cluster on the right is two lines tall - icons over a caption - and it is the
+   tallest thing in this strip, so it sets the strip's height. */
+.kvmb-ae-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 2px;
+    padding: 2px 12px 0;
+}
+
+.kvmb-ae-quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 1px;
+    margin-left: auto;
+    padding-bottom: 2px;
+    padding-left: 10px;
+    border-left: 1px solid var(--mantine-color-gray-3);
+}
+
+/* With host status text leading the row, that rule and the status's own divider would fence the
+   text in on both sides. */
+.kvmb-ae-quick-has-status {
+    padding-left: 0;
+    border-left: none;
+}
+
+/* Host status text, at the head of the quick row. */
+.kvmb-ae-quick-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    align-self: stretch;
+    margin-right: 4px;
+    padding: 2px 10px 1px 10px;
+    border-left: 1px solid var(--mantine-color-gray-2);
+    border-right: 1px solid var(--mantine-color-gray-2);
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* The chevron that folds the quick row away. */
+.kvmb-ae-quick-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 22px;
+    height: 26px;
+    padding: 0;
+    margin-left: 2px;
+    appearance: none;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mantine-color-gray-7);
+    cursor: pointer;
+    transition: background 120ms ease;
+}
+
+.kvmb-ae-quick-toggle:hover {
+    background: var(--mantine-color-gray-1);
+}
+
+/* Word-style cluster: icons on top, a small caption underneath naming the group ("Undo/Redo",
+   "View", "Word", "Help"), so identifying a control doesn't rely on hovering for its tooltip. */
+.kvmb-ae-quick-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    padding: 2px 6px 1px;
+    border-radius: 6px;
+    border-right: 1px solid var(--mantine-color-gray-2);
+    transition: background 120ms ease;
+}
+
+.kvmb-ae-quick-group:last-child {
+    border-right: none;
+}
+
+.kvmb-ae-quick-group:hover {
+    background: var(--mantine-color-gray-1);
+}
+
+.kvmb-ae-quick-group-items {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.kvmb-ae-quick-group-label {
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--mantine-color-gray-8);
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.kvmb-ae-tab {
+    appearance: none;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    background: transparent;
+    padding: 4px 11px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mantine-color-gray-7);
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+}
+
+.kvmb-ae-tab:hover {
+    background: var(--mantine-color-gray-1);
+    color: var(--mantine-color-gray-9);
+}
+
+.kvmb-ae-tab-active,
+.kvmb-ae-tab-active:hover {
+    background: var(--mantine-color-body);
+    border-color: var(--mantine-color-gray-3);
+    color: var(--mantine-primary-color-filled);
+    font-weight: 600;
+}
+
+.kvmb-ae-commands {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1px;
+    padding: 4px 8px;
+    background: var(--mantine-color-body);
+    border-top: 1px solid var(--mantine-color-gray-3);
+}
+
+/* Tabs with 28px labelled buttons (Design, Layout) set the row's height; the floor keeps the
+   icon-only tabs (Main, Text) at it, so the page does not shift as tabs change. */
+.kvmb-ae-commands:not(.kvmb-ae-commands-expanded) {
+    box-sizing: border-box;
+    min-height: 37px;
+}
+
+/* The controls scroll; the row's own buttons do not. */
+.kvmb-ae-cmd-scroll {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.kvmb-ae-cmd-track {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.kvmb-ae-cmd-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Groups keep their natural width — squeezing them is what turns a toolbar into a puzzle. */
+.kvmb-ae-cmd-track > * {
+    flex: 0 0 auto;
+}
+
+/* Room for the right arrow as soon as the row scrolls at all. The left arrow only appears once
+   scrolled, and overlays the controls then, so the row's start is not pushed in. */
+.kvmb-ae-cmd-scroll-overflowing .kvmb-ae-cmd-track {
+    padding-right: 26px;
+}
+
+.kvmb-ae-cmd-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 26px;
+    padding: 0;
+    appearance: none;
+    border: 1px solid var(--mantine-color-gray-3);
+    border-radius: 4px;
+    background: var(--mantine-color-body);
+    color: var(--mantine-color-gray-7);
+    cursor: pointer;
+    transition: background 120ms ease;
+}
+
+.kvmb-ae-cmd-arrow:hover {
+    background: var(--mantine-color-gray-1);
+}
+
+.kvmb-ae-cmd-arrow-left {
+    left: 0;
+}
+
+.kvmb-ae-cmd-arrow-right {
+    right: 0;
+}
+
+.kvmb-ae-commands-expanded {
+    align-items: stretch;
+}
+
+/* Collapsed (default): an icon cluster, divided from the next by a thin rule, as Word's ribbon does. */
+.kvmb-ae-cmd-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+}
+
+.kvmb-ae-commands:not(.kvmb-ae-commands-expanded) .kvmb-ae-cmd-group + .kvmb-ae-cmd-group {
+    margin-left: 5px;
+    padding-left: 6px;
+    border-left: 1px solid var(--mantine-color-gray-3);
+}
+
+/* The first group is opened by a divider too, so every tab's row starts on one. */
+.kvmb-ae-commands:not(.kvmb-ae-commands-expanded) .kvmb-ae-cmd-group:first-child {
+    padding-left: 4px;
+    border-left: 1px solid var(--mantine-color-gray-3);
+}
+
+/* The last group is closed off too, so every tab's row ends on a divider. */
+.kvmb-ae-commands:not(.kvmb-ae-commands-expanded) .kvmb-ae-cmd-group:last-child {
+    margin-right: 5px;
+    padding-right: 6px;
+    border-right: 1px solid var(--mantine-color-gray-3);
+}
+
+.kvmb-ae-commands-expanded .kvmb-ae-cmd-group {
+    padding: 2px 6px 1px;
+    border-radius: 6px;
+    border-right: 1px solid var(--mantine-color-gray-2);
+    transition: background 120ms ease;
+}
+
+.kvmb-ae-commands-expanded .kvmb-ae-cmd-group:last-child {
+    border-right: none;
+}
+
+.kvmb-ae-commands-expanded .kvmb-ae-cmd-group:hover {
+    background: var(--mantine-color-gray-1);
+}
+
+.kvmb-ae-cmd-group-items {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
+}
+
+.kvmb-ae-cmd-group-label {
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--mantine-color-gray-8);
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+/* The panel toggle and "…" trigger keep to the end of the row, whatever fits before them. */
+.kvmb-ae-overflow {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-left: 6px;
+}
+
+.kvmb-ae-overflow-dropdown {
+    min-width: 220px;
+}
+
+/* Word's right-click floating toolbar: a compact icon row hovering just above the context menu
+   it opens with. */
+.kvmb-ae-mini-toolbar {
+    z-index: 300;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 6px;
+    border: 1px solid var(--mantine-color-gray-3);
+    background: var(--mantine-color-body);
+}
+
+.kvmb-ae-divider {
+    height: 22px;
+    align-self: center;
+    margin: 0 3px;
+    border-color: var(--mantine-color-gray-3);
+}
+
+/* min-width too: Mantine sizes ActionIcon from --ai-size, which sets a floor a plain width
+   cannot get under. */
+.kvmb-ae-btn {
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    min-height: 24px;
+    color: var(--mantine-color-gray-7);
+}
+
+/* A view toggle keeps the theme icon colour while off; its filled state turns the icon white. */
+.kvmb-ae-btn:not(.kvmb-ae-btn-filled)[data-light-icon] {
+    color: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-btn[data-checked] {
+    color: var(--mantine-primary-color-filled);
+}
+
+/* A disabled control fades out rather than taking Mantine's grey fill, which reads as pressed. */
+.kvmb-ae-ribbon :is(.kvmb-ae-btn, .kvmb-ae-labelled):is(:disabled, [data-disabled]) {
+    background: transparent;
+    color: var(--mantine-color-gray-7);
+    opacity: 0.4;
+}
+
+/* Document actions — import, export, save, generate. */
+.kvmb-ae-btn-accent {
+    border: 1px solid var(--mantine-color-gray-3);
+    border-radius: 6px;
+    color: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-btn-accent:hover:not([data-disabled]),
+.kvmb-ae-btn-accent[data-checked] {
+    border-color: var(--mantine-primary-color-filled);
+    background: var(--mantine-primary-color-light);
+}
+
+.kvmb-ae-btn-accent[data-disabled]:not([data-loading]) {
+    border-color: var(--mantine-color-gray-2);
+    color: var(--mantine-color-gray-5);
+}
+
+/* Running, not dead: a busy action is disabled too, but a spinner inside a greyed-out box reads
+   as broken. */
+.kvmb-ae-btn-accent[data-loading] {
+    border-color: var(--mantine-primary-color-filled);
+    background: var(--mantine-primary-color-light);
+    color: var(--mantine-primary-color-filled);
+}
+
+/* The one solid button in the ribbon: import is where a new document starts, so it carries the
+   theme fill rather than the outline every other document action wears. */
+.kvmb-ae-btn-filled,
+.kvmb-ae-btn-filled[data-checked],
+.kvmb-ae-btn-filled[data-loading] {
+    --ai-bg: var(--mantine-primary-color-filled);
+    --ai-hover: var(--mantine-primary-color-filled-hover);
+    --ai-color: var(--mantine-color-white);
+    border-color: var(--mantine-primary-color-filled);
+    background: var(--mantine-primary-color-filled);
+    color: var(--mantine-color-white);
+}
+
+.kvmb-ae-btn-filled:hover:not([data-disabled]) {
+    border-color: var(--mantine-primary-color-filled-hover);
+    background: var(--mantine-primary-color-filled-hover);
+    color: var(--mantine-color-white);
+}
+
+.kvmb-ae-btn-filled[data-disabled]:not([data-loading]) {
+    --ai-bg: var(--mantine-color-gray-3);
+    --ai-color: var(--mantine-color-white);
+    border-color: var(--mantine-color-gray-3);
+    background: var(--mantine-color-gray-3);
+    color: var(--mantine-color-white);
+}
+
+.kvmb-ae-btn-split {
+    width: 36px;
+    min-width: 36px;
+    position: relative;
+}
+
+/* Underline's genuine two-target split button: the "U" and the caret are separately clickable,
+   unlike the other split controls in this ribbon (font color, highlight), which open their
+   popover from a single button. */
+.kvmb-ae-underline-split {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--mantine-color-gray-4);
+    border-radius: var(--mantine-radius-sm);
+    overflow: hidden;
+}
+
+.kvmb-ae-underline-main,
+.kvmb-ae-underline-arrow {
+    border-radius: 0;
+}
+
+.kvmb-ae-underline-arrow {
+    width: 16px;
+    min-width: 16px;
+    border-left: 1px solid var(--mantine-color-gray-3);
+}
+
+.kvmb-ae-caret {
+    margin-left: 1px;
+    opacity: 0.65;
+}
+
+.kvmb-ae-labelled {
+    height: 28px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mantine-color-gray-7);
+}
+
+/* A field with Word's own label in front — "Header from top [2 cm]". */
+.kvmb-ae-combo-captioned {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.kvmb-ae-combo-caption {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mantine-color-gray-7);
+    white-space: nowrap;
+}
+
+.kvmb-ae-combo-captioned[data-disabled] .kvmb-ae-combo-caption {
+    opacity: 0.5;
+}
+
+.kvmb-ae-combo-box {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    margin: 0 2px;
+    border: 1px solid var(--mantine-color-gray-4);
+    border-radius: 4px;
+    background: var(--mantine-color-body);
+    color: var(--mantine-color-gray-8);
+    transition: border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+.kvmb-ae-combo-box:hover:not([data-disabled]) {
+    border-color: var(--mantine-color-gray-5);
+}
+
+.kvmb-ae-combo-box[data-focused="true"] {
+    border-color: var(--mantine-primary-color-filled);
+    box-shadow: 0 0 0 1px var(--mantine-primary-color-filled);
+    background: var(--mantine-color-body);
+}
+
+.kvmb-ae-combo-box[data-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.kvmb-ae-combo-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 2px 0 6px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.kvmb-ae-combo-input::placeholder {
+    color: var(--mantine-color-gray-5);
+}
+
+.kvmb-ae-combo-input:disabled {
+    cursor: default;
+}
+
+.kvmb-ae-combo-chevron-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    height: 100%;
+    width: 18px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--mantine-color-gray-6);
+    cursor: pointer;
+    border-radius: 0 3px 3px 0;
+    transition: color 120ms ease, background 120ms ease;
+}
+
+.kvmb-ae-combo-chevron-btn:hover:not(:disabled) {
+    color: var(--mantine-color-gray-8);
+    background: var(--mantine-color-gray-1);
+}
+
+.kvmb-ae-combo-chevron-btn:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.kvmb-ae-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 100ms ease;
+    font-size: 12px;
+    color: var(--mantine-color-gray-8);
+}
+
+.kvmb-ae-menu-item:hover,
+.kvmb-ae-menu-item[data-highlighted="true"] {
+    background-color: var(--mantine-color-gray-1);
+}
+
+.kvmb-ae-menu-item[data-selected] {
+    background: var(--mantine-primary-color-light);
+    font-weight: 600;
+}
+
+/* Thumbnail galleries (Format table): labelled sections of swatches, the current one outlined. */
+.kvmb-ae-gallery {
+    padding: 2px 4px 6px;
+}
+
+.kvmb-ae-gallery-title {
+    padding: 8px 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mantine-color-gray-8);
+}
+
+.kvmb-ae-gallery-section + .kvmb-ae-gallery-section {
+    margin-top: 4px;
+    padding-top: 2px;
+    border-top: 1px solid var(--mantine-color-gray-3);
+}
+
+.kvmb-ae-gallery-grid[data-list] {
+    grid-template-columns: 1fr;
+    gap: 1px;
+}
+
+.kvmb-ae-gallery-grid[data-list] .mantine-Menu-itemLabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kvmb-ae-gallery-label {
+    flex: 1;
+    font-size: 12px;
+    color: var(--mantine-color-gray-8);
+    white-space: nowrap;
+}
+
+/* Card-style radio choices (Page setup's Orientation): the chosen card is tinted. */
+.kvmb-ae-choice-card {
+    padding: 6px 10px;
+}
+
+.kvmb-ae-choice-card[data-checked] {
+    background: var(--mantine-primary-color-light);
+}
+
+.kvmb-ae-gallery-detail {
+    display: block;
+    white-space: pre-line;
+    font-size: 11px;
+    color: var(--mantine-color-gray-6);
+}
+
+.kvmb-ae-gallery-check {
+    display: inline-flex;
+    width: 14px;
+    color: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-gallery-grid {
+    display: grid;
+    justify-content: start;
+    gap: 4px;
+    padding: 2px 4px;
+}
+
+.kvmb-ae-gallery-item {
+    width: auto;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+}
+
+.kvmb-ae-gallery-item:hover,
+.kvmb-ae-gallery-item:focus-visible {
+    background: var(--mantine-color-gray-1);
+    border-color: var(--mantine-color-gray-5);
+}
+
+.kvmb-ae-gallery-item[data-disabled] {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.kvmb-ae-gallery-item[data-selected] {
+    background: var(--mantine-primary-color-light);
+    border-color: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-style-thumb {
+    width: 46px;
+    height: 36px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #ffffff;
+}
+
+.kvmb-ae-style-thumb td {
+    height: 7px;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.kvmb-ae-style-thumb i {
+    display: inline-block;
+    width: 60%;
+    vertical-align: middle;
+}
+
+.kvmb-ae-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding: 6px;
+}
+
+.kvmb-ae-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid var(--mantine-color-gray-4);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.kvmb-ae-swatch:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 2px var(--mantine-primary-color-light);
+}
+
+.kvmb-ae-swatch[data-selected] {
+    border-color: var(--mantine-color-gray-9);
+    box-shadow: 0 0 0 2px var(--mantine-color-gray-9);
+}
+
+.kvmb-ae-table-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 20px);
+    gap: 2px;
+    justify-content: center;
+}
+
+.kvmb-ae-table-cell {
+    width: 20px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid var(--mantine-color-gray-4);
+    border-radius: 2px;
+    background: var(--mantine-color-body);
+    cursor: pointer;
+}
+
+.kvmb-ae-table-cell-on {
+    background: var(--mantine-primary-color-light);
+    border-color: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.kvmb-ae-canvas {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overflow-anchor: none;
+    padding: 24px;
+    background: var(--mantine-color-gray-2);
+}
+
+.kvmb-ae-zoom {
+    position: relative;
+    margin: 0 auto;
+}
+
+.kvmb-ae-doc {
+    position: relative;
+    transform-origin: top left;
+}
+
+.kvmb-ae-comment-margin-zoom {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: top left;
+    pointer-events: none;
+}
+
+.kvmb-ae-comment-margin-zoom > * {
+    pointer-events: auto;
+}
+
+.kvmb-ae-chrome {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.kvmb-ae-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.07),
+        0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.kvmb-ae-guides {
+    position: absolute;
+    border: 1px dashed var(--mantine-color-gray-4);
+}
+
+.kvmb-ae-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.kvmb-ae-frame {
+    background: transparent;
+}
+
+.kvmb-ae-frame-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+/* Clips the redrawn page surface to the band between two pages' text columns. */
+.kvmb-ae-gap-mask {
+    position: absolute;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+}
+
+.kvmb-ae-gutter {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: var(--mantine-color-gray-2);
+    box-shadow:
+        inset 0 1px 0 rgba(0, 0, 0, 0.18),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+        inset 0 7px 8px -7px rgba(0, 0, 0, 0.18),
+        inset 0 -5px 6px -5px rgba(0, 0, 0, 0.1);
+}
+
+.kvmb-ae-watermark {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
+}
+
+.kvmb-ae-watermark-text {
+    white-space: nowrap;
+    font-weight: 700;
+    line-height: 1;
+    transform-origin: center;
+}
+
+/* A picture watermark spans the whole sheet, margins included; its size and repeat are inline. */
+.kvmb-ae-watermark-picture {
+    position: absolute;
+    inset: 0;
+}
+
+.kvmb-ae-watermark-washout {
+    filter: brightness(1.55) contrast(0.4);
+}
+
+.kvmb-ae-page-border {
+    position: absolute;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.kvmb-ae-running {
+    position: absolute;
+    font-family: Calibri, Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    line-height: 1.3;
+    color: #000000;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Double-click to edit, the way Word opens a header. Word washes a header or footer that is not open
+   half way to white (black text becomes #808080), which stays legible on a dark page colour where
+   plain transparency would not. invert, halve, invert is that blend: c * 0.5 + 0.5. */
+.kvmb-ae-running-hit,
+.kvmb-ae-running-dim {
+    filter: invert(1) brightness(0.5) invert(1);
+}
+
+.kvmb-ae-running-hit {
+    pointer-events: auto;
+    cursor: default;
+}
+
+.kvmb-ae-running p {
+    margin: 0;
+}
+
+/* Word's three-column header/footer: left, centre and right parts of one line (see canvas/columnFormat.ts). */
+:is(div, p):has(> [data-kvmb-col]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-kvmb-col] {
+    min-width: 0;
+}
+
+[data-kvmb-col='left'] {
+    grid-column: 1;
+    text-align: left;
+}
+
+[data-kvmb-col='center'] {
+    grid-column: 2;
+    text-align: center;
+}
+
+[data-kvmb-col='right'] {
+    grid-column: 3;
+    text-align: right;
+}
+
+.kvmb-ae-running img,
+.kvmb-ae-running-surface img {
+    max-width: 100%;
+}
+
+/* The running regions take the same pastes as the body, so they need the same guarantee: nothing
+   may outgrow the column it is dropped into. */
+.kvmb-ae-running-surface {
+    overflow-wrap: break-word;
+}
+
+.kvmb-ae-running-surface pre {
+    white-space: pre-wrap;
+}
+
+.kvmb-ae-running-surface :is(div, p, pre, table, blockquote, ul, ol) {
+    max-width: 100%;
+}
+
+/* ── Floating objects ── */
+.kvmb-ae-floating-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+/* The live layer is a sibling of the region's text, not inside it, so it would otherwise inherit
+   the canvas's type rather than the band's — and a box would change size the moment its header
+   was opened. */
+.kvmb-ae-running-live .kvmb-ae-floating-layer {
+    font-family: Calibri, Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    line-height: 1.3;
+    color: #000000;
+}
+
+.kvmb-ae-floating-box {
+    user-select: text;
+}
+
+.kvmb-ae-running .kvmb-ae-floating-box {
+    user-select: none;
+}
+
+.kvmb-ae-floating-box p {
+    margin: 0;
+}
+
+/* Word frames a box only while it is pointed at, selected or typed in. Outline, not border: the
+   model owns the box's real border, and the frame must not shift the text by a pixel. */
+.kvmb-ae-running-live .kvmb-ae-floating-box {
+    outline: 1px dashed transparent;
+    cursor: move;
+}
+
+.kvmb-ae-running-live .kvmb-ae-floating-box:hover,
+.kvmb-ae-floating-box.kvmb-ae-floating-selected {
+    outline: 1px solid var(--mantine-primary-color-filled);
+}
+
+/* Word's two states: a solid frame round a box selected as an object, a dashed one while the
+   caret is in its text. */
+.kvmb-ae-running-live .kvmb-ae-floating-box.kvmb-ae-floating-editing {
+    outline: 1px dashed var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-floating-box[data-kvmb-floating-active='move'] {
+    cursor: move;
+}
+
+/* The clip lives here rather than on the box, which must not cut off the resize handles
+   straddling its border. */
+.kvmb-ae-floating-surface {
+    height: 100%;
+    overflow: hidden;
+    outline: none;
+    cursor: text;
+    background-color: transparent !important;
+}
+
+.kvmb-ae-floating-surface img {
+    max-width: 100%;
+}
+
+/* A floating picture fills its frame. */
+.kvmb-ae-floating-picture {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.kvmb-ae-floating-picture p {
+    margin: 0;
+}
+
+.kvmb-ae-floating-picture img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+    object-position: left top;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* The move grip along each edge: centred across the border, so it reaches a few pixels outside
+   the box as well as in. */
+.kvmb-ae-floating-grip {
+    position: absolute;
+    cursor: move;
+    touch-action: none;
+}
+
+.kvmb-ae-floating-grip[data-kvmb-floating-grip='n'],
+.kvmb-ae-floating-grip[data-kvmb-floating-grip='s'] {
+    left: -4px;
+    right: -4px;
+    height: 8px;
+}
+
+.kvmb-ae-floating-grip[data-kvmb-floating-grip='e'],
+.kvmb-ae-floating-grip[data-kvmb-floating-grip='w'] {
+    top: -4px;
+    bottom: -4px;
+    width: 8px;
+}
+
+.kvmb-ae-floating-grip[data-kvmb-floating-grip='n'] {
+    top: -4px;
+}
+
+.kvmb-ae-floating-grip[data-kvmb-floating-grip='s'] {
+    bottom: -4px;
+}
+
+.kvmb-ae-floating-grip[data-kvmb-floating-grip='e'] {
+    right: -4px;
+}
+
+.kvmb-ae-floating-grip[data-kvmb-floating-grip='w'] {
+    left: -4px;
+}
+
+/* Word's eight handles, centred on the corner or edge they belong to. */
+.kvmb-ae-floating-handle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    margin: -5px 0 0 -5px;
+    border: 1px solid var(--mantine-primary-color-filled);
+    border-radius: 50%;
+    background: var(--mantine-color-body);
+    touch-action: none;
+}
+
+/* A grab target wider than the dot it draws. */
+.kvmb-ae-floating-handle::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+}
+
+/* Out of the way while a gesture runs. */
+.kvmb-ae-floating-box[data-kvmb-floating-active] .kvmb-ae-floating-handle {
+    opacity: 0;
+}
+
+.kvmb-ae-footer-stack {
+    position: absolute;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+}
+
+.kvmb-ae-footer-stack .kvmb-ae-running {
+    position: static;
+}
+
+/* Forced, because a template theme injected into the document head outranks a plain declaration
+   here — which is what printed these at body size in bold. */
+.kvmb-ae-footnote-band {
+    font-family: Calibri, Arial, Helvetica, sans-serif !important;
+    font-size: 8pt !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1.25 !important;
+    color: #000000;
+    text-align: left !important;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Word's own footnote separator: two inches, hairline, hard against the notes. */
+.kvmb-ae-footnote-rule {
+    width: 2in;
+    border-top: 1px solid #000000;
+    margin: 0 0 3px;
+}
+
+.kvmb-ae-footnote-item {
+    margin: 0 0 2px !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    padding-left: 1.1em !important;
+    text-indent: -1.1em !important;
+}
+
+.kvmb-ae-footnote-number {
+    font-size: 0.75em;
+    vertical-align: super;
+    line-height: 0;
+    margin-right: 0.35em;
+}
+
+/* Over the body while a header or footer is open. The body is already dimmed (below), so the veil
+   only has to catch clicks and bring the grey to Word's mid-grey rather than a ghost. */
+.kvmb-ae-running-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.15);
+    cursor: default;
+}
+
+.kvmb-ae-content-dim {
+    opacity: 0.5;
+}
+
+/* Word's header band while it is open: the page's whole top margin, edge to body and full width
+   — a footer's is the whole bottom margin. */
+.kvmb-ae-running-zone {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    box-sizing: border-box;
+    cursor: text;
+}
+
+/* The dashed rule sits where the body starts (or ends), as in Word. */
+.kvmb-ae-running-zone::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+}
+
+.kvmb-ae-running-zone-header::after {
+    top: 100%;
+    border-top: 1px dashed var(--mantine-color-gray-5);
+}
+
+.kvmb-ae-running-zone-footer::after {
+    bottom: 100%;
+    border-bottom: 1px dashed var(--mantine-color-gray-5);
+}
+
+/* The region's text, at header distance from the top edge (or footer distance from the bottom
+   one); positioned by the zone's inline style. */
+.kvmb-ae-running-live {
+    position: absolute;
+    min-height: 22px;
+}
+
+/* Word's tag: at the page's left edge, on the body side of the dashed rule — out in the side
+   margin, clear of the header's text and of the body's. */
+.kvmb-ae-running-tag {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    padding: 2px 7px;
+    border: 1px solid var(--mantine-color-gray-4);
+    border-top: 0;
+    background: var(--mantine-color-gray-1);
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--mantine-color-gray-7);
+    user-select: none;
+    cursor: default;
+}
+
+.kvmb-ae-running-zone-footer .kvmb-ae-running-tag {
+    top: auto;
+    bottom: 100%;
+    border: 1px solid var(--mantine-color-gray-4);
+    border-bottom: 0;
+}
+
+/* RoosterJS paints white on every editor surface; like the body, an open header or footer has to
+   show the page colour (and the picture or watermark) through, as Word's does. */
+.kvmb-ae-running-surface {
+    position: relative;
+    outline: none;
+    background-color: transparent !important;
+    min-height: 20px;
+    font-family: Calibri, Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    line-height: 1.3;
+    color: #000000;
+}
+
+.kvmb-ae-running-surface p {
+    margin: 0;
+}
+
+.kvmb-ae-running-surface table {
+    border-collapse: collapse;
+}
+
+.kvmb-ae-canvas-flow .kvmb-ae-sheet {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.kvmb-ae-canvas-flow .kvmb-ae-gutter {
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.kvmb-ae-canvas-flow .kvmb-ae-doc {
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.07),
+        0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.kvmb-ae-content {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    outline: none;
+    background-color: transparent !important;
+    font-family: Calibri, Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    line-height: 1.4;
+    color: #000000;
+}
+
+.kvmb-ae-hard-break {
+    position: relative;
+    height: 0;
+    margin: 0;
+    user-select: none;
+}
+
+.kvmb-ae-content [data-kvmb-pagebreak='soft']:has(+ .kvmb-ae-hard-break) {
+    position: relative;
+}
+
+/* Markers are a view aid (Paragraph > Show page breaks), painted outside the flow so turning them on
+   or off moves nothing; scoped to the canvas so no export ever carries one. */
+.kvmb-ae-show-breaks .kvmb-ae-hard-break::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--mantine-color-gray-5);
+}
+
+/* A break pushed to the next page's top is marked where it ends this page, at the head of the gap. */
+.kvmb-ae-show-breaks [data-kvmb-pagebreak] + .kvmb-ae-hard-break::before {
+    display: none;
+}
+
+.kvmb-ae-show-breaks .kvmb-ae-content [data-kvmb-pagebreak='soft']:has(+ .kvmb-ae-hard-break)::before {
+    content: 'Page Break';
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    padding-top: 2px;
+    border-top: 1px dashed var(--mantine-color-gray-5);
+    color: var(--mantine-color-gray-6);
+    font: 400 10px/14px Arial, Helvetica, sans-serif;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-indent: 0;
+}
+
+.kvmb-ae-show-breaks .kvmb-ae-content [data-kvmb-pagebreak='soft']:has(+ .kvmb-ae-hard-break[data-kvmb-section])::before {
+    content: 'Section Break (Next Page)';
+}
+
+/* Word's "page break before" is a paragraph setting, not a break in the text, and gets no marker. */
+.kvmb-ae-show-breaks .kvmb-ae-hard-break[data-kvmb-break-origin='paragraph']::before,
+.kvmb-ae-show-breaks .kvmb-ae-content [data-kvmb-pagebreak='soft']:has(+ .kvmb-ae-hard-break[data-kvmb-break-origin='paragraph'])::before {
+    display: none;
+}
+
+.kvmb-ae-content table {
+    border-collapse: collapse;
+}
+
+/* The content model takes a cell's default padding to be 0 and drops a stated 0px, which left
+   the browser's 1px in its place; Word's cells have no top or bottom margin either. */
+.kvmb-ae-content :is(td, th) {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* A table split across a page break. */
+.kvmb-ae-content tr.kvmb-ae-split-bottom > :is(td, th) {
+    border-bottom: 1px solid currentColor;
+}
+
+.kvmb-ae-content tr.kvmb-ae-split-top > :is(td, th) {
+    border-top: 1px solid currentColor;
+}
+
+/* A repeated header row is layout, not content: it must never take the caret, show a selection,
+   or look different from the header it copies. */
+.kvmb-ae-content tr[data-kvmb-pagebreak='header'] {
+    user-select: none;
+}
+
+/* Pasted markup arrives sized for the page it came from — a code block that never wraps, a table
+   or block wider than the sheet. */
+.kvmb-ae-content {
+    overflow-wrap: break-word;
+}
+
+/* Word's selection: a translucent grey over the text, which keeps its own colour (red text stays
+   red), not the browser's blue with white text. Document surfaces only; the ribbon's inputs keep
+   the system highlight. */
+.kvmb-ae-shell {
+    /* Also the grey laid over selected table cells (selectionPreview.ts). */
+    --kvmb-ae-selection: rgb(0 0 0 / 20%);
+}
+
+.kvmb-ae-shell-dark {
+    --kvmb-ae-selection: rgb(255 255 255 / 28%);
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-running-surface, .kvmb-ae-floating-surface) ::selection,
+:is(.kvmb-ae-content, .kvmb-ae-running-surface, .kvmb-ae-floating-surface)::selection {
+    background-color: var(--kvmb-ae-selection, rgb(0 0 0 / 20%));
+    color: inherit;
+}
+
+/* Page Color's live preview while a swatch is hovered (selectionPreview.ts). */
+body.kvmb-ae-page-preview .kvmb-ae-sheet {
+    background: var(--kvmb-ae-page-preview) !important;
+}
+
+.kvmb-ae-content pre {
+    white-space: pre-wrap;
+}
+
+.kvmb-ae-content :is(div, p, pre, table, blockquote, figure, ul, ol, h1, h2, h3, h4, h5, h6) {
+    max-width: 100%;
+}
+
+/* Word writes a list level's indent as an absolute offset from the page margin, not as a step in
+   from the level above. */
+.kvmb-ae-content ol[data-kvmb-outline] ol,
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline'] ol {
+    max-width: none;
+}
+
+.kvmb-ae-content img {
+    max-width: 100%;
+}
+
+/* A picture set "In front of text": out of the line, painted over it; its margins are the offset
+   from where it was anchored. */
+.kvmb-ae-content img[data-kvmb-wrap='front'],
+.kvmb-ae-content span[style*='inline-block']:has(> img[data-kvmb-wrap='front']) {
+    position: absolute;
+    max-width: none;
+    z-index: 2;
+}
+
+.kvmb-ae-content ol > li::before,
+.kvmb-ae-content ol > li::after {
+    content: none;
+}
+
+.kvmb-ae-content ol li {
+    counter-increment: none;
+    position: static;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    text-align: inherit;
+}
+
+.kvmb-ae-content ol[data-kvmb-outline]:not([style*='padding-left']),
+.kvmb-ae-content ol[data-kvmb-outline] ol:not([style*='padding-left']),
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline']:not([style*='padding-left']),
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline'] ol:not([style*='padding-left']) {
+    padding-left: 0.25in;
+}
+
+.kvmb-ae-content ol[data-kvmb-outline] li > :is(h1, h2, h3, h4, h5, h6),
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline'] li > :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Word hangs a numbered paragraph's marker: the number sits LEFT-ALIGNED at the level's own
+   indent and a tab carries the text across to the text indent, so a level's numbers stand in one
+   column however wide they grow. */
+/* The marker font is reset on every item, so a nested item never paints in its parent's. */
+.kvmb-ae-content ol[data-kvmb-outline] li,
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline'] li {
+    position: relative;
+    --kvmb-marker-font-family: initial;
+    --kvmb-marker-font-size: initial;
+    --kvmb-marker-font-weight: initial;
+    --kvmb-marker-font-style: initial;
+    --kvmb-marker-color: initial;
+}
+
+/* Only an item the appliers actually marked: a plain list nested inside an outline item keeps
+   the browser's own marker. */
+.kvmb-ae-content ol[data-kvmb-outline] li[style*='--kvmb-marker:'],
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline'] li[style*='--kvmb-marker:'] {
+    list-style-type: none !important;
+}
+
+/* Painted inside the item's first line (its first paragraph, past a page-break spacer, or the item
+   itself), so the number shares the text's baseline. A number that fits keeps exactly the gap (nowrap
+   drops its trailing space); a wider one tabs the text on to the next quarter-inch stop past the gap.
+   No sibling test in the child's own compound, and `:is(li > *)` ahead of :nth-child: otherwise Chrome
+   flags the content div itself for sibling rules and restyles the whole document on every edit. */
+.kvmb-ae-content ol[data-kvmb-outline] li[style*='--kvmb-marker:'] > :is(p, div, h1, h2, h3, h4, h5, h6):first-child::before,
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline'] li[style*='--kvmb-marker:'] > :is(p, div, h1, h2, h3, h4, h5, h6):first-child::before,
+.kvmb-ae-content ol[data-kvmb-outline] li[style*='--kvmb-marker:']:has(> [data-kvmb-pagebreak]:first-child) > :is(p, div, h1, h2, h3, h4, h5, h6):is(li > *):nth-child(2)::before,
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline'] li[style*='--kvmb-marker:']:has(> [data-kvmb-pagebreak]:first-child) > :is(p, div, h1, h2, h3, h4, h5, h6):is(li > *):nth-child(2)::before,
+.kvmb-ae-content ol[data-kvmb-outline] li[style*='--kvmb-marker:']:not(:has(> :is(p, div, h1, h2, h3, h4, h5, h6):first-child, > [data-kvmb-pagebreak]:first-child + :is(p, div, h1, h2, h3, h4, h5, h6)))::before,
+.kvmb-ae-content ol[data-editing-info*='kvmbOutline'] li[style*='--kvmb-marker:']:not(:has(> :is(p, div, h1, h2, h3, h4, h5, h6):first-child, > [data-kvmb-pagebreak]:first-child + :is(p, div, h1, h2, h3, h4, h5, h6)))::before {
+    content: var(--kvmb-marker);
+    display: inline-block;
+    min-width: var(--kvmb-marker-gap);
+    width: calc-size(max-content, var(--kvmb-marker-gap) + round(up, max(0px, size - var(--kvmb-marker-gap)), 0.25in));
+    margin-left: calc(-1 * var(--kvmb-marker-gap));
+    text-indent: 0;
+    text-align: left;
+    white-space: nowrap;
+    font-family: var(--kvmb-marker-font-family);
+    font-size: var(--kvmb-marker-font-size);
+    font-weight: var(--kvmb-marker-font-weight);
+    font-style: var(--kvmb-marker-font-style);
+    color: var(--kvmb-marker-color);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* A horizontal line keeps its top border and its own length; the browser's inset border on the other sides is not part of it. */
+.kvmb-ae-content hr {
+    height: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    background: none;
+}
+
+.kvmb-ae-content blockquote {
+    margin: 8px 0 8px 24px;
+    padding-left: 12px;
+    border-left: 3px solid var(--mantine-color-gray-4);
+    color: var(--mantine-color-gray-7);
+}
+
+.kvmb-ae-content code {
+    font-family: Consolas, 'Courier New', monospace;
+    background: var(--mantine-color-gray-1);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+/* Inside a <pre> the block is already the code chip; keeping the inline chrome would hang its
+   padding past the wrap point and off the column. */
+.kvmb-ae-content pre code {
+    padding: 0;
+    background: none;
+}
+
+/* The running regions get the body's variable treatment too. */
+:where(.kvmb-ae-content, .kvmb-ae-running-surface, .kvmb-ae-running) .variable-tag {
+    /* Inline, not inline-block: a long value (a company's full name) has to wrap with the text around
+       it, as in Word. As a block it filled the line and pushed what follows down to a line of its own. */
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    /* No margin or padding: a variable is document text, and any space around it would show up
+       as a gap in the paragraph, on the page and in the export. */
+    margin: 0;
+    padding: 0;
+    border-radius: 4px;
+    background: #5cb85c;
+    color: #fff;
+    cursor: default;
+    -webkit-user-select: all;
+    user-select: all;
+}
+
+/* A variable reads as document text, not as a control: it wears whatever the surrounding run or
+   its own applied styling says, so a heading turned into a variable still looks like that
+   heading. */
+.kvmb-ae-content .variable-tag,
+.kvmb-ae-running-surface .variable-tag,
+.kvmb-ae-running .variable-tag {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+}
+
+.kvmb-ae-content .variable-tag:hover,
+.kvmb-ae-running-surface .variable-tag:hover,
+.kvmb-ae-running .variable-tag:hover {
+    background: transparent;
+}
+
+/* With the highlight toggle on, the tag goes back to being a chip so every variable in the
+   document can be spotted at a glance. */
+.kvmb-ae-variable-highlight .variable-tag {
+    background: #5CB85C;
+    color: #fff;
+    border: none;
+}
+
+.kvmb-ae-variable-highlight .variable-tag:hover {
+    background: #4CAF50;
+}
+
+.kvmb-ae-tc {
+    box-sizing: border-box;
+    transition: background-color 90ms ease, border-color 90ms ease, box-shadow 90ms ease;
+}
+
+.kvmb-ae-tc-mover {
+    border: 1px solid var(--mantine-color-gray-6) !important;
+    border-radius: 2px;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23333333' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v11M2.5 8h11M6.3 4.4 8 2.5l1.7 1.9M6.3 11.6 8 13.5l1.7-1.9M4.4 6.3 2.5 8l1.9 1.7M11.6 6.3 13.5 8l-1.9 1.7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10px 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.kvmb-ae-tc-mover:hover {
+    border-color: var(--mantine-primary-color-filled) !important;
+    background-color: var(--mantine-primary-color-light);
+}
+
+.kvmb-ae-tc-resizer {
+    border: 1px solid var(--mantine-color-gray-6) !important;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.kvmb-ae-tc-resizer:hover {
+    border-color: var(--mantine-primary-color-filled) !important;
+    background-color: var(--mantine-primary-color-light);
+}
+
+.kvmb-ae-tc-cell-resizer:hover {
+    background-color: var(--mantine-primary-color-filled) !important;
+}
+
+.kvmb-ae-tc-row-selector,
+.kvmb-ae-tc-col-selector {
+    border-radius: 3px;
+}
+
+.kvmb-ae-tc-row-selector:hover,
+.kvmb-ae-tc-col-selector:hover {
+    background-color: var(--mantine-primary-color-filled) !important;
+}
+
+.kvmb-ae-tc-inserter:hover {
+    border-color: var(--mantine-primary-color-filled) !important;
+    color: var(--mantine-primary-color-filled) !important;
+}
+
+body.kvmb-ae-dark .kvmb-ae-tc-mover,
+body.kvmb-ae-dark .kvmb-ae-tc-resizer {
+    border-color: #8c8c8c !important;
+    background-color: #2e2e2e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+body.kvmb-ae-dark .kvmb-ae-tc-mover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f0f0f0' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v11M2.5 8h11M6.3 4.4 8 2.5l1.7 1.9M6.3 11.6 8 13.5l1.7-1.9M4.4 6.3 2.5 8l1.9 1.7M11.6 6.3 13.5 8l-1.9 1.7'/%3E%3C/svg%3E");
+}
+
+body.kvmb-ae-dark .kvmb-ae-tc-mover:hover,
+body.kvmb-ae-dark .kvmb-ae-tc-resizer:hover {
+    border-color: var(--mantine-primary-color-filled) !important;
+    background-color: #3d3d3d;
+}
+
+.kvmb-ae-vars {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 300px;
+    min-height: 0;
+    padding-left: 10px;
+    border-left: 1px solid var(--mantine-color-gray-3);
+    background: var(--mantine-color-gray-0);
+}
+
+.kvmb-ae-panel-collapse-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: var(--mantine-color-gray-5);
+    color: #ffffff;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.kvmb-ae-vars-head {
+    flex: none;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.kvmb-ae-vars-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.kvmb-ae-vars-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* The new-variable card sits between the panel header and the list, as it does in Map with variable. */
+.kvmb-ae-vars-new {
+    flex: none;
+    padding: 10px 12px 0;
+}
+
+.kvmb-ae-vars-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mantine-color-gray-8);
+}
+
+.kvmb-ae-vars-list {
+    flex: 1;
+    min-height: 0;
+}
+
+.kvmb-ae-vars-empty {
+    padding: 12px;
+    text-align: center;
+}
+
+.kvmb-ae-var {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--mantine-color-body);
+}
+
+.kvmb-ae-var-add-wrap {
+    flex: none;
+    display: inline-flex;
+}
+
+.kvmb-ae-var-add {
+    flex: none;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.kvmb-ae-var-text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* The name and, at the row's right edge on the same line, how many places the document tags it. */
+.kvmb-ae-var-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* The same width for 0-9 so the badges line up down the list. */
+.kvmb-ae-var-count {
+    flex: none;
+    min-width: 24px;
+    cursor: default;
+}
+
+.kvmb-ae-var-name {
+    min-width: 0;
+    word-break: break-word;
+}
+
+.kvmb-ae-var-desc {
+    font-size: 10px;
+    word-break: break-word;
+}
+
+/* Map with variable: the catalogue drawn exactly as the Variables panel draws it — a card per
+   variable, standing apart from the next, on the panel's own tinted well. */
+/* The dialog stays a panel over the page, not a second screen: it is capped well short of the
+   viewport so the app bar and the ribbon it was opened from remain visible behind it, and its
+   own body scrolls if the catalogue is long. */
+.kvmb-ae-mapvar {
+    --modal-content-max-height: calc(100vh - 220px);
+    display: flex;
+    flex-direction: column;
+    max-height: var(--modal-content-max-height);
+}
+
+.kvmb-ae-mapvar .mantine-Modal-header {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    min-height: unset;
+}
+
+.kvmb-ae-mapvar .mantine-Modal-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 16px 16px;
+}
+
+.kvmb-ae-mapvar .mantine-Modal-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* The title doubles as the grab handle, so it spans the header rather than only the words, and a
+   drag never turns into a text selection. */
+.kvmb-ae-mapvar-handle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+/* The grip is the thing that says "grab me"; it darkens with the header on hover so the whole
+   bar reads as one handle. */
+.kvmb-ae-mapvar-grip {
+    flex-shrink: 0;
+    color: var(--mantine-color-gray-5);
+    transition: color 120ms ease;
+}
+
+.kvmb-ae-mapvar .mantine-Modal-header:hover {
+    background: var(--mantine-color-gray-0);
+}
+
+.kvmb-ae-mapvar .mantine-Modal-header:hover .kvmb-ae-mapvar-grip {
+    color: var(--mantine-color-gray-7);
+}
+
+/* The match in the document itself, tinted while its row is the one visited. */
+::highlight(kvmb-ae-mapmatch) {
+    background-color: #ffe066;
+    color: inherit;
+}
+
+.kvmb-ae-var-well {
+    padding: 8px;
+    border: 1px solid var(--mantine-color-gray-3);
+    border-radius: 8px;
+    background: var(--mantine-color-gray-0);
+}
+
+/* The add-variable card sits above the list, with room around it so it never touches the list. */
+.kvmb-ae-newvar {
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid var(--mantine-color-gray-3);
+    border-radius: 8px;
+    background: var(--mantine-color-body);
+    box-shadow: var(--mantine-shadow-sm);
+}
+
+.kvmb-ae-var-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 6px 8px;
+    text-align: left;
+    cursor: pointer;
+    border: 1px solid var(--mantine-color-gray-3);
+    border-radius: 6px;
+    background: var(--mantine-color-body);
+    transition: border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.kvmb-ae-var-row-disabled,
+.kvmb-ae-var-row-disabled:hover {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: transparent;
+}
+
+.kvmb-ae-var-row:last-child {
+    margin-bottom: 0;
+}
+
+.kvmb-ae-var-row:hover {
+    border-color: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-var-row:focus-visible {
+    outline: none;
+    border-color: var(--mantine-primary-color-filled);
+    box-shadow: 0 0 0 3px var(--mantine-primary-color-light);
+}
+
+.kvmb-ae-var-row-on,
+.kvmb-ae-var-row-on:hover {
+    border-color: var(--mantine-primary-color-filled);
+    box-shadow: inset 0 0 0 1px var(--mantine-primary-color-filled);
+    background: var(--mantine-primary-color-light);
+}
+
+.kvmb-ae-var-row-on .kvmb-ae-var-name {
+    color: var(--mantine-primary-color-filled);
+}
+
+/* The name the author picked, in the line that spells out what Apply will do. */
+.kvmb-ae-var-chosen {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--mantine-primary-color-light);
+    color: var(--mantine-primary-color-filled);
+    font-family: var(--mantine-font-family-monospace);
+    font-weight: 600;
+}
+
+/* Reserved whether or not the row is picked, so choosing one does not shuffle the text of every
+   card beside it. */
+.kvmb-ae-var-check {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-comment-margin {
+    position: relative;
+}
+
+.kvmb-ae-comment-balloon {
+    position: absolute;
+    left: 14px;
+    width: 260px;
+    background: var(--mantine-color-body);
+    border: 1px solid var(--mantine-color-gray-3);
+    border-left: 3px solid #fbc02d;
+    border-radius: 6px;
+    padding: 10px 10px 8px;
+    font-size: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.kvmb-ae-comment-balloon:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    border-left-color: #f9a825;
+}
+
+.kvmb-ae-comment-balloon-active {
+    box-shadow: 0 2px 10px rgba(251, 192, 45, 0.35);
+    border-color: #fbc02d;
+    border-left-color: #f9a825;
+}
+
+.kvmb-ae-comment-balloon::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 16px;
+    width: 13px;
+    height: 0;
+    border-top: 1px dashed #fbc02d;
+}
+
+.kvmb-ae-comment-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kvmb-ae-comment-root,
+.kvmb-ae-comment-reply {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.kvmb-ae-comment-reply {
+    padding-left: 4px;
+    border-left: 2px solid var(--mantine-color-gray-2);
+    margin-left: 11px;
+}
+
+.kvmb-ae-comment-reply-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.kvmb-ae-comment-reply-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.kvmb-ae-comment-author {
+    font-weight: 600;
+    color: #1a73e8;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+/* The author's name tinted to match their avatar. */
+.kvmb-ae-comment-author[data-author-color='red'] {
+    color: var(--mantine-color-red-7);
+}
+.kvmb-ae-comment-author[data-author-color='blue'] {
+    color: var(--mantine-color-blue-7);
+}
+.kvmb-ae-comment-author[data-author-color='teal'] {
+    color: var(--mantine-color-teal-7);
+}
+.kvmb-ae-comment-author[data-author-color='grape'] {
+    color: var(--mantine-color-grape-7);
+}
+.kvmb-ae-comment-author[data-author-color='orange'] {
+    color: var(--mantine-color-orange-7);
+}
+.kvmb-ae-comment-author[data-author-color='cyan'] {
+    color: var(--mantine-color-cyan-7);
+}
+.kvmb-ae-comment-author[data-author-color='violet'] {
+    color: var(--mantine-color-violet-7);
+}
+.kvmb-ae-comment-author[data-author-color='lime'] {
+    color: var(--mantine-color-lime-7);
+}
+.kvmb-ae-comment-author[data-author-color='pink'] {
+    color: var(--mantine-color-pink-7);
+}
+.kvmb-ae-comment-author[data-author-color='indigo'] {
+    color: var(--mantine-color-indigo-7);
+}
+
+.kvmb-ae-comment-time {
+    color: var(--mantine-color-gray-6);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.kvmb-ae-comment-text {
+    color: var(--mantine-color-gray-8);
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.kvmb-ae-comment-reply-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.kvmb-ae-comment-reply-box .mantine-Textarea-root {
+    flex: 1;
+}
+
+.kvmb-ae-comment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--mantine-color-gray-2);
+}
+
+.kvmb-ae-comment-nav {
+    display: flex;
+    gap: 2px;
+}
+
+/* Word closes up a justified line's spaces to fit one more word; CSS justification only stretches.
+   Imported paragraphs carry how far (keepFormat.ts), and lose it again when no longer justified. */
+.kvmb-ae-content :is(p, h1, h2, h3, h4, h5, h6)[style*='text-align: justify'] {
+    word-spacing: var(--kvmb-justify-shrink, normal);
+}
+
+/* A raised mark sits inside the line, as in Word; a line box of its own would grow the line. */
+.kvmb-ae-content .footnote-ref {
+    cursor: pointer;
+    font-size: 0.7em;
+    line-height: 0;
+    color: var(--mantine-color-blue-7);
+}
+
+.kvmb-ae-content .footnotes {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.kvmb-ae-content .footnotes-list {
+    margin: 0;
+    padding-left: 1.4em;
+}
+
+.kvmb-ae-content .footnote-item {
+    margin: 2px 0;
+}
+
+.kvmb-ae-content .rte-comment-highlight {
+    background-color: #fff9c4;
+    border-bottom: 2px solid #fbc02d;
+    color: #000;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.kvmb-ae-content .rte-comment-highlight:hover,
+.kvmb-ae-content .rte-comment-highlight-hovered {
+    background-color: #fff176;
+}
+
+.kvmb-ae-content .kvmb-comment-marker {
+    display: inline-block;
+    width: 0;
+    height: 1em;
+    overflow: hidden;
+    vertical-align: text-bottom;
+}
+
+.kvmb-ae-footnote-flash {
+    animation: kvmb-ae-footnote-flash 0.75s ease-in-out 2;
+}
+
+@keyframes kvmb-ae-footnote-flash {
+    0%,
+    100% {
+        background-color: transparent;
+    }
+    50% {
+        background-color: var(--mantine-color-yellow-4);
+    }
+}
+
+.kvmb-ae-find-replace {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 300px;
+    min-height: 0;
+    padding-left: 10px;
+    border-left: 1px solid var(--mantine-color-gray-3);
+    background: var(--mantine-color-gray-0);
+}
+
+.kvmb-ae-find-replace-head {
+    flex: none;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.kvmb-ae-find-replace-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.kvmb-ae-find-replace-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mantine-color-gray-8);
+}
+
+.kvmb-ae-find-replace-content {
+    flex: 1;
+    min-height: 0;
+}
+
+.kvmb-ae-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    flex: none;
+    padding: 4px 14px;
+    border-top: 1px solid var(--mantine-color-gray-3);
+    background: var(--mantine-color-gray-0);
+    color: var(--mantine-color-gray-7);
+}
+
+.kvmb-ae-status-item {
+    white-space: nowrap;
+}
+
+/* The paper/orientation text opens Page setup and the size switches units, both on double-click: no text selection, and a hover hint they are live. */
+.kvmb-ae-status-unit {
+    padding: 1px 3px;
+    border-radius: 3px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.kvmb-ae-status-unit:hover,
+.kvmb-ae-status-unit:focus-visible {
+    background: var(--mantine-color-gray-1);
+    color: var(--mantine-color-text);
+    outline: none;
+}
+
+.kvmb-ae-status-warn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: default;
+}
+
+.kvmb-ae-status-zoom {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.kvmb-ae-status-slider {
+    width: 130px;
+}
+
+.kvmb-ae-status-percent {
+    width: 42px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Page setup's preview column: as tall as the fields beside it, and wide enough for a landscape page
+   (SETUP_PREVIEW_SIDE wide). The page sits centred in what the label leaves. */
+.kvmb-ae-setup-preview-col {
+    flex: 0 0 332px;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--mantine-color-gray-0);
+}
+
+.kvmb-ae-setup-preview-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.kvmb-ae-setup-preview {
+    position: relative;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--mantine-color-gray-4);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.kvmb-ae-setup-preview-text {
+    position: absolute;
+    border: 1px dashed var(--mantine-color-gray-5);
+    background: repeating-linear-gradient(
+        var(--mantine-color-gray-3) 0 2px,
+        transparent 2px 6px
+    );
+}
+
+.kvmb-ae-design-preview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--mantine-color-gray-4);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* Watermark dialog body: the watermarks, the selected one's settings, its colour and pages, and
+   the preview side by side. */
+.kvmb-ae-watermark-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 1248px) {
+    .kvmb-ae-watermark-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .kvmb-ae-watermark-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.kvmb-ae-design-preview-text {
+    position: absolute;
+    border: 1px dashed var(--mantine-color-gray-4);
+}
+
+.kvmb-ae-bg-rule {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 6px;
+    background: var(--mantine-color-body);
+    cursor: pointer;
+}
+
+.kvmb-ae-bg-rule:hover {
+    border-color: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-bg-rule[aria-selected='true'] {
+    border-color: var(--mantine-primary-color-filled);
+    background: var(--mantine-primary-color-light);
+}
+
+/* Lets the target line ellipsise instead of pushing the buttons off the row. */
+.kvmb-ae-bg-rule-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.kvmb-ae-bg-thumb {
+    flex: none;
+    width: 30px;
+    height: 42px;
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 2px;
+    background-color: #ffffff;
+}
+
+.kvmb-ae-watermark-thumb {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header and footer bars on a page chip: solid for their own, faint for the document's, none. */
+.kvmb-ae-running-thumb {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 4px 3px;
+}
+
+.kvmb-ae-running-thumb span {
+    height: 3px;
+    border-radius: 1px;
+    background: var(--mantine-color-gray-3);
+}
+
+.kvmb-ae-running-thumb span[data-mode='own'] {
+    background: var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-running-thumb span[data-mode='none'] {
+    background: transparent;
+}
+
+/* Page Number Format preview: the number drawn in the margin of the single preview sheet. */
+.kvmb-ae-numbering-mark {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: #212529;
+}
+
+.kvmb-ae-numbering-mark[data-side='left'] {
+    justify-content: flex-start;
+}
+
+.kvmb-ae-numbering-mark[data-side='right'] {
+    justify-content: flex-end;
+}
+
+.kvmb-ae-numbering-caption {
+    min-width: 150px;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-canvas {
+    background: #1f1f1f;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-sheet {
+    background: #262626;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-gutter {
+    background: #1f1f1f;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 7px 8px -7px rgba(0, 0, 0, 0.5);
+}
+
+/* Normal view in the dark palette: the same seamless surface, in paper dark. */
+.kvmb-ae-shell-dark .kvmb-ae-canvas-flow .kvmb-ae-sheet {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-canvas-flow .kvmb-ae-gutter {
+    background: #262626;
+    box-shadow: none;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-canvas-flow .kvmb-ae-doc {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-guides {
+    border-color: #4d4d4d;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-running {
+    color: #b0b0b0;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-content {
+    color: #f5f5f5;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-status {
+    background: #262626;
+    border-top-color: #3a3a3a;
+    color: #c9c9c9;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-content blockquote {
+    border-left-color: #4d4d4d;
+    color: #c9c9c9;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-content code {
+    background: #3a3a3a;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-running,
+.kvmb-ae-shell-dark .kvmb-ae-running-surface {
+    color: #f5f5f5;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-running-veil {
+    background: rgba(31, 31, 31, 0.2);
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-running-live {
+    border-color: #4d4d4d;
+}
+
+.kvmb-ae-shell-dark .kvmb-ae-running-tag {
+    background: #333333;
+    border-color: #4d4d4d;
+    color: #c9c9c9;
+}
+
+/* Styled off the entity type rather than a class of our own: the class list is how RoosterJS
+   carries the entity's identity, so nothing here can be mistaken for part of it. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [class*="_EType_KvmbToc"] {
+    margin: 0 0 12px;
+    user-select: none;
+}
+
+/* -- Formal: the default -- */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-title {
+    margin: 0 0 32px;
+    font-family: Cambria, Georgia, 'Times New Roman', serif;
+    font-size: 28pt;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+    color: #e07b28;
+}
+
+/* Placed but not yet filled: the heading in its chosen style and a note under it, so the page
+   reads as a reservation in the look it will print in. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-placeholder] .kvmb-ae-toc-title {
+    margin-bottom: 12px;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-hint {
+    margin: 0;
+    font-family: Cambria, Georgia, 'Times New Roman', serif;
+    font-size: 12pt;
+    font-style: italic;
+    line-height: 1.35;
+    color: #6b6b6b;
+}
+
+/* The rows sit on a panel, the way the reference contents page prints them. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-rows,
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [class*="_EType_KvmbToc"] > .kvmb-ae-toc-row:first-of-type {
+    margin-top: 0;
+}
+
+/* A row is: number, title, leader, page. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0;
+    padding: 9px 22px;
+    font-family: Cambria, Georgia, 'Times New Roman', serif;
+    font-size: 11pt;
+    line-height: 1.35;
+    color: #2b2b2b;
+    background: #f0f0f0;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row:first-of-type { padding-top: 26px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row:last-child { padding-bottom: 26px; }
+
+/* A fixed column, so every title starts on the same left edge. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-marker {
+    flex: none;
+    min-width: 34px;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row .toc-link {
+    flex: 0 1 auto;
+    color: inherit;
+    text-decoration: none;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row .toc-filler {
+    flex: 1 1 auto;
+    min-width: 16px;
+    border-bottom: 1px dotted #8a8a8a;
+    transform: translateY(-3px);
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row .toc-pageNo {
+    flex: none;
+    min-width: 18px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Depth indents the whole row, so the number column moves with the title. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row[data-toc-depth='2'] { padding-left: 34px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row[data-toc-depth='3'] { padding-left: 50px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row[data-toc-depth='4'] { padding-left: 66px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row[data-toc-depth='5'] { padding-left: 82px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) .kvmb-ae-toc-row[data-toc-depth='6'] { padding-left: 98px; }
+
+/* -- The others share one open layout: no panel. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :where([data-toc-style]:not([data-toc-style='formal'])) .kvmb-ae-toc-row {
+    padding: 5px 0;
+    background: none;
+    font-family: Calibri, Carlito, Arial, sans-serif;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :where([data-toc-style]:not([data-toc-style='formal'])) .kvmb-ae-toc-row:first-of-type { padding-top: 5px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :where([data-toc-style]:not([data-toc-style='formal'])) .kvmb-ae-toc-row:last-child { padding-bottom: 5px; }
+/* Classic, Plain and Modern step each level in by 22px, as Word's automatic tables do. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :is([data-toc-style='classic'], [data-toc-style='plain'], [data-toc-style='modern']) .kvmb-ae-toc-marker { min-width: 30px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :is([data-toc-style='classic'], [data-toc-style='plain'], [data-toc-style='modern']) .kvmb-ae-toc-row[data-toc-depth='2'] { padding-left: 22px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :is([data-toc-style='classic'], [data-toc-style='plain'], [data-toc-style='modern']) .kvmb-ae-toc-row[data-toc-depth='3'] { padding-left: 44px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :is([data-toc-style='classic'], [data-toc-style='plain'], [data-toc-style='modern']) .kvmb-ae-toc-row[data-toc-depth='4'] { padding-left: 66px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :is([data-toc-style='classic'], [data-toc-style='plain'], [data-toc-style='modern']) .kvmb-ae-toc-row[data-toc-depth='5'] { padding-left: 88px; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :is([data-toc-style='classic'], [data-toc-style='plain'], [data-toc-style='modern']) .kvmb-ae-toc-row[data-toc-depth='6'] { padding-left: 110px; }
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) :where([data-toc-style]:not([data-toc-style='formal'])) .kvmb-ae-toc-hint {
+    font-family: Calibri, Carlito, Arial, sans-serif;
+}
+
+/* -- Word: the page as the Word export prints it -- */
+/* Every level on one left edge and the number beside its title rather than in a column — "3.1
+   Selection of method" reads as one line. */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='word'] .kvmb-ae-toc-title {
+    margin-bottom: 24px;
+    font-family: Calibri, Carlito, Arial, sans-serif;
+    font-size: 22pt;
+    font-weight: 700;
+    text-align: center;
+    color: #e98c30;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='word'] .kvmb-ae-toc-row {
+    padding: 11px 0;
+    font-family: Cambria, Georgia, 'Times New Roman', serif;
+    font-size: 12pt;
+    color: #000000;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='word'] .kvmb-ae-toc-marker {
+    min-width: 0;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='word'] .kvmb-ae-toc-row .toc-filler {
+    border-bottom-color: #000000;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='word'] .kvmb-ae-toc-hint {
+    font-family: Cambria, Georgia, 'Times New Roman', serif;
+}
+
+/* -- Classic: Word's "Automatic Table" -- */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='classic'] .kvmb-ae-toc-title {
+    margin-bottom: 14px;
+    font-family: 'Calibri Light', Calibri, Carlito, Arial, sans-serif;
+    font-size: 16pt;
+    text-align: left;
+    color: #2f5496;
+}
+
+/* -- Plain: black text only -- */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='plain'] .kvmb-ae-toc-title {
+    margin-bottom: 14px;
+    font-family: Calibri, Carlito, Arial, sans-serif;
+    font-size: 14pt;
+    font-weight: 700;
+    text-align: left;
+    color: #000000;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='plain'] .kvmb-ae-toc-row { color: #000000; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='plain'] .kvmb-ae-toc-row .toc-filler { border-bottom-color: #000000; }
+
+/* -- Modern: accent heading over a rule, bold chapters, no leader dots -- */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='modern'] .kvmb-ae-toc-title {
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e07b28;
+    font-family: Calibri, Carlito, Arial, sans-serif;
+    font-size: 18pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: left;
+    color: #e07b28;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='modern'] .kvmb-ae-toc-row[data-toc-depth='1'] {
+    padding-top: 8px;
+    font-weight: 700;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='modern'] .kvmb-ae-toc-row .toc-filler {
+    border-bottom-color: transparent;
+}
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='modern'] .kvmb-ae-toc-row .toc-pageNo {
+    color: #e07b28;
+    font-weight: 700;
+}
+
+/* -- Options chosen in the dialog; they follow the look, so they come last. -- */
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-leader='dots'] .kvmb-ae-toc-row .toc-filler { border-bottom-style: dotted; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-leader='dashes'] .kvmb-ae-toc-row .toc-filler { border-bottom-style: dashed; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-leader='none'] .kvmb-ae-toc-row .toc-filler { border-bottom: 0; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-style='modern']:is([data-toc-leader='dots'], [data-toc-leader='dashes']) .kvmb-ae-toc-row .toc-filler { border-bottom-color: #8a8a8a; }
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-align='left'] .kvmb-ae-toc-row .toc-filler { display: none; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-align='left'] .kvmb-ae-toc-row .toc-pageNo { margin-left: 8px; text-align: left; }
+
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-links='on'] .kvmb-ae-toc-row .toc-link { cursor: pointer; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-links='on'] .kvmb-ae-toc-row .toc-link:hover { text-decoration: underline; }
+:is(.kvmb-ae-content, .kvmb-ae-toc-sample) [data-toc-links='off'] .kvmb-ae-toc-row .toc-link { cursor: default; }
+
+/* -- The dialog: settings left, the gallery right -- */
+.kvmb-ae-toc-dialog {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 20px;
+}
+
+.kvmb-ae-toc-dialog-settings {
+    min-height: 0;
+}
+
+.kvmb-ae-toc-dialog-styles {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.kvmb-ae-toc-dialog-gallery {
+    flex: none;
+    height: min(510px, calc(100vh - 290px));
+}
+
+.kvmb-ae-toc-choice-note {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--mantine-color-dimmed);
+}
+
+.kvmb-ae-toc-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--mantine-color-gray-4);
+    border-radius: 6px;
+    background: var(--mantine-color-body);
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+}
+
+.kvmb-ae-toc-choice:hover {
+    border-color: var(--mantine-color-gray-6);
+}
+
+.kvmb-ae-toc-choice[data-selected] {
+    border-color: var(--mantine-primary-color-filled);
+    box-shadow: 0 0 0 1px var(--mantine-primary-color-filled);
+}
+
+.kvmb-ae-toc-choice-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* A window onto a page-width sample drawn at 40%: the real sizes, scaled. */
+.kvmb-ae-toc-choice-frame {
+    position: relative;
+    display: block;
+    height: 118px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.kvmb-ae-toc-sample {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: calc((100% - 20px) / 0.4);
+    transform: scale(0.4);
+    transform-origin: top left;
+    pointer-events: none;
+}
+
+/* Page setup: each topic in a card of its own, so Margins, Header/footer, Paper and Orientation read as four groups. */
+.kvmb-ae-setup-group {
+    padding: 10px 12px;
+    border: 1px solid var(--mantine-color-gray-3);
+    border-radius: 8px;
+    background: var(--mantine-color-body);
+}
+
+/* List marker stylist preview: the sample outline on a ruled strip, with a solid guide at the number
+   and a dashed one at the text. Blue and orange are shared with the slider thumbs and the legend. */
+.kvmb-ae-marker-tag,
+.kvmb-ae-marker-guide,
+.kvmb-ae-marker-thumb,
+.kvmb-ae-marker-legend i {
+    --kind: var(--mantine-color-blue-6);
+}
+
+.kvmb-ae-marker-tag[data-kind='text'],
+.kvmb-ae-marker-guide[data-kind='text'],
+.kvmb-ae-marker-thumb[data-kind='text'],
+.kvmb-ae-marker-legend i[data-kind='text'] {
+    --kind: var(--mantine-color-orange-6);
+}
+
+.kvmb-ae-marker-preview {
+    width: 100%;
+}
+
+.kvmb-ae-marker-sheet {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--mantine-color-gray-4);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.kvmb-ae-marker-ruler {
+    position: relative;
+    height: 22px;
+    background-color: var(--mantine-color-gray-0);
+    background-repeat: no-repeat;
+    background-size: 100% 5px;
+    border-bottom: 1px solid var(--mantine-color-gray-4);
+}
+
+.kvmb-ae-marker-inch {
+    position: absolute;
+    top: 2px;
+    transform: translateX(2px);
+    font-size: 9px;
+    line-height: 1;
+    color: var(--mantine-color-gray-6);
+}
+
+.kvmb-ae-marker-tag {
+    position: absolute;
+    bottom: 4px;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 6px solid var(--kind);
+}
+
+.kvmb-ae-marker-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 140px;
+    padding: 10px 10px 12px 0;
+}
+
+.kvmb-ae-marker-guide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1px solid var(--kind);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.kvmb-ae-marker-guide[data-kind='text'] {
+    border-left-style: dashed;
+}
+
+.kvmb-ae-marker-row {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    line-height: 1.3;
+    color: #212529;
+}
+
+.kvmb-ae-marker-row[data-role='parent'],
+.kvmb-ae-marker-row[data-role='child'] {
+    opacity: 0.45;
+}
+
+.kvmb-ae-marker-number {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    padding-right: 0.3em;
+    white-space: nowrap;
+}
+
+.kvmb-ae-marker-text {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.kvmb-ae-marker-legend {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.kvmb-ae-marker-legend i {
+    display: inline-block;
+    width: 0;
+    height: 10px;
+    margin-right: 4px;
+    vertical-align: -1px;
+    border-left: 2px solid var(--kind);
+}
+
+.kvmb-ae-marker-legend i[data-kind='text'] {
+    border-left-style: dashed;
+}
+
+.kvmb-ae-marker-thumb {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--kind);
+}
+
+/* Destructive ribbon controls keep their red text over the default grey button colour. */
+.kvmb-ae-btn[data-danger],
+.kvmb-ae-labelled[data-danger] {
+    color: var(--mantine-color-red-7);
+}
+
+/* The up/down arrows beside the Start numbering value field: bare chevrons, no box. */
+.kvmb-ae-step {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    color: var(--mantine-color-text);
+}
+
+.kvmb-ae-step:hover:not(:disabled) {
+    color: var(--mantine-color-blue-6);
+}
+
+.kvmb-ae-step:disabled {
+    cursor: not-allowed;
+    color: var(--mantine-color-gray-4);
+}
+
+/* Paste options: the button Word shows under freshly pasted content. */
+.kvmb-ae-paste-options {
+    position: fixed;
+    z-index: 300;
+}
+
+.kvmb-ae-paste-options-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 54px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #b8b8b8;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.kvmb-ae-paste-options-button:hover {
+    background: #eef3fb;
+    border-color: #7a9ccf;
+}
+
+.kvmb-ae-paste-options-hint {
+    font-size: 11px;
+    color: var(--mantine-color-dimmed);
+}
