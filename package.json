@@ -22,7 +22,8 @@
   ],
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -36,19 +37,19 @@
       "import": "./dist/index.js"
     },
     "./word": {
-      "types": "./dist/types/word/index.d.ts",
+      "types": "./dist/types/export/word/index.d.ts",
       "import": "./dist/word.js"
     },
     "./pdf": {
-      "types": "./dist/types/pdf/index.d.ts",
+      "types": "./dist/types/export/pdf/index.d.ts",
       "import": "./dist/pdf.js"
     },
     "./excel": {
-      "types": "./dist/types/excel/index.d.ts",
+      "types": "./dist/types/export/excel/index.d.ts",
       "import": "./dist/excel.js"
     },
     "./server": {
-      "types": "./dist/types/server/index.d.ts",
+      "types": "./dist/types/adapters/server/index.d.ts",
       "import": "./dist/server.js"
     },
     "./styles.css": "./dist/styles.css",
@@ -59,6 +60,7 @@
   },
   "scripts": {
     "dev": "vite --config docs/vite.config.ts",
+    "docs:dev": "vite --config docs/vite.config.ts",
     "docs:build": "vite build --config docs/vite.config.ts",
     "docs:preview": "vite preview --config docs/vite.config.ts",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/finish-types.mjs",

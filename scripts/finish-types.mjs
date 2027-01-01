@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 
 const OUT = 'dist/types';
 
-for (const name of ['html-to-docx.d.ts', 'css-engine.d.ts']) cpSync(`src/word/engine/${name}`, `${OUT}/word/engine/${name}`);
+for (const name of ['html-to-docx.d.ts', 'css-engine.d.ts']) cpSync(`src/export/word/engine/${name}`, `${OUT}/export/word/engine/${name}`);
 
 const withExtension = (from, specifier) => {
     if (/\.(js|css)$/.test(specifier)) return specifier;

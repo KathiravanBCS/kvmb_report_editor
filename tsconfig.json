@@ -17,8 +17,9 @@
     "types": ["node", "vite/client"],
     "paths": {
       "kvmb-report-editor": ["./src/index.ts"],
-      "kvmb-report-editor/*": ["./src/*/index.ts"]
+      "kvmb-report-editor/server": ["./src/adapters/server/index.ts"],
+      "kvmb-report-editor/*": ["./src/export/*/index.ts"]
     }
   },
-  "include": ["src", "docs", "tests", "*.ts"]
+  "include": ["src", "docs", "examples", "tests", "*.ts"]
 }
