@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { expect, it } from 'vitest';
 
-import { fillVariables } from '../src/document';
+import { fillVariables } from '../src/core/document';
 
 const tag = (id: number, name: string) => `<span class="variable-tag" contenteditable="false" data-variable="${id}">{{${name}}}</span>`;
 

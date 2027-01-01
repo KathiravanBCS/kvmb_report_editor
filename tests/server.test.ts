@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 import JSZip from 'jszip';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { createExportHandler, generateDocxFile, sanitizeEditorHtml } from '../src/server';
+import { createExportHandler, generateDocxFile, sanitizeEditorHtml } from '../src/adapters/server';
 
 const PNG =
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';

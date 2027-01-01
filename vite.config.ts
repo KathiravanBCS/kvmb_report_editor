@@ -15,10 +15,10 @@ export default defineConfig({
         lib: {
             entry: {
                 index: 'src/index.ts',
-                word: 'src/word/index.ts',
-                pdf: 'src/pdf/index.ts',
-                excel: 'src/excel/index.ts',
-                server: 'src/server/index.ts',
+                word: 'src/export/word/index.ts',
+                pdf: 'src/export/pdf/index.ts',
+                excel: 'src/export/excel/index.ts',
+                server: 'src/adapters/server/index.ts',
             },
             formats: ['es'],
             cssFileName: 'styles',

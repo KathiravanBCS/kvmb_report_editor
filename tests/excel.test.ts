@@ -2,7 +2,7 @@
 import ExcelJS from 'exceljs';
 import { describe, expect, it } from 'vitest';
 
-import { exportRowsToExcel, exportTablesToExcel, importExcel } from '../src/excel';
+import { exportRowsToExcel, exportTablesToExcel, importExcel } from '../src/export/excel';
 
 const bytesOf = (blob: Blob) =>
     new Promise<ArrayBuffer>((resolve, reject) => {
