@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
+### Added
+
+- First release on the npm registry: `npm install kvmb-report-editor`, under the MIT license.
+- A manual Release workflow that runs the checks and publishes with provenance, and `npm run check:exports`, which
+  fails when a `package.json` entry point is missing from the build.
+- `vercel.json`, so the docs site deploys to Vercel from the repository.
+
 ### Changed
 
 - Source folders follow the KVMB Data Table layout: `src/core`, `src/components`, `src/features`, `src/export`,

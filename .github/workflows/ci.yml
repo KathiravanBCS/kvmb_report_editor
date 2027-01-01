@@ -24,6 +24,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run docs:build
+      - run: npm run check:exports
       - run: npm pack --dry-run
       - uses: actions/upload-artifact@v4
         with:

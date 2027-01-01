@@ -1,12 +1,17 @@
 {
   "name": "kvmb-report-editor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Word-style paginated report editor for React: RoosterJS + Mantine UI, with Word import/export, Gotenberg PDF and ExcelJS spreadsheets.",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "author": "Kathiravan <kathiravanvittopa717@gmail.com>",
   "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KathiravanBCS/kvmb_report_editor.git"
+  },
+  "homepage": "https://github.com/KathiravanBCS/kvmb_report_editor#readme",
+  "bugs": {
+    "url": "https://github.com/KathiravanBCS/kvmb_report_editor/issues"
   },
   "keywords": [
     "rich-text-editor",
@@ -23,6 +28,7 @@
   "files": [
     "dist",
     "README.md",
+    "LICENSE",
     "CHANGELOG.md"
   ],
   "sideEffects": [
@@ -58,6 +64,10 @@
   "engines": {
     "node": ">=20"
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "dev": "vite --config docs/vite.config.ts",
     "docs:dev": "vite --config docs/vite.config.ts",
@@ -68,7 +78,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "node tests/e2e.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "check:exports": "node scripts/check-exports.mjs",
+    "prepublishOnly": "npm run check:exports"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.65.0",

@@ -1,6 +1,6 @@
 import { Code, List, Text } from '@mantine/core';
 
-import { Callout, CodeBlock, Page, PackageInstallBlock, Section } from '../components/Doc';
+import { CodeBlock, Page, PackageInstallBlock, Section } from '../components/Doc';
 
 export function GettingStartedPage() {
     return (
@@ -9,18 +9,6 @@ export function GettingStartedPage() {
                 <PackageInstallBlock
                     packages="kvmb-report-editor react react-dom @mantine/core@8 @mantine/hooks@8 @mantine/modals@8 @mantine/notifications@8"
                     optionalPackages="jsdom undici"
-                />
-                <Callout title="Not on the npm registry yet" tone="warning">
-                    Until it is published, pack a clone and install the file it makes.
-                </Callout>
-                <CodeBlock
-                    language="bash"
-                    code={`
-# in a clone of this repository
-npm install && npm pack
-
-# in your app
-npm install ../kvmb_report_editor/kvmb-report-editor-0.1.0.tgz`}
                 />
             </Section>
 

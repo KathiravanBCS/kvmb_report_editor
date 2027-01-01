@@ -17,20 +17,13 @@ Built on [RoosterJS](https://github.com/microsoft/roosterjs), [Mantine](https://
 
 ## Install
 
-You need React 19 and Mantine 8. The package is not on the npm registry yet, so pack a clone:
+You need React 19 and Mantine 8.
 
 ```bash
-git clone https://github.com/KathiravanBCS/kvmb_report_editor.git
-cd kvmb_report_editor
-npm install && npm pack
+npm install kvmb-report-editor react react-dom @mantine/core@8 @mantine/hooks@8 @mantine/modals@8 @mantine/notifications@8
 ```
 
-Then, in your app:
-
-```bash
-npm install ../kvmb_report_editor/kvmb-report-editor-0.1.0.tgz
-npm install react react-dom @mantine/core@8 @mantine/hooks@8 @mantine/modals@8 @mantine/notifications@8
-```
+The server helpers in `kvmb-report-editor/server` also need `jsdom` and `undici`.
 
 ## Use
 
@@ -146,4 +139,4 @@ The layout follows the KVMB Data Table package. [docs/ARCHITECTURE.md](docs/ARCH
 
 ## Licence
 
-No licence has been granted yet (`UNLICENSED`).
+[MIT](LICENSE)
