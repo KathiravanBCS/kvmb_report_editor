@@ -22,7 +22,8 @@
   ],
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -59,6 +60,7 @@
   },
   "scripts": {
     "dev": "vite --config docs/vite.config.ts",
+    "docs:dev": "vite --config docs/vite.config.ts",
     "docs:build": "vite build --config docs/vite.config.ts",
     "docs:preview": "vite preview --config docs/vite.config.ts",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/finish-types.mjs",

@@ -1,20 +1,24 @@
 import { Code, Text } from '@mantine/core';
 
-import { PageTitle, PropsTable, Section, Snippet } from '../ui';
+import { CodeBlock, Page, PropsTable, Section } from '../components/Doc';
 
-export const VariablesPage = () => (
-    <>
-        <PageTitle title="Template variables">
-            Let authors place <Code fz="inherit">{'{{client_name}}'}</Code> tags, then fill them in when a report is made.
-        </PageTitle>
-
-        <Section title="Offer variables">
-            <Text>
-                Pass a <Code>variablesSource</Code> and the editor gains a Variables panel and “Map with variable”, which turns
-                selected text into a tag. Without one, those controls stay hidden.
-            </Text>
-            <Snippet
-                code={`
+export function VariablesPage() {
+    return (
+        <Page
+            title="Template variables"
+            intro={
+                <>
+                    Let authors place <Code fz="inherit">{'{{client_name}}'}</Code> tags, then fill them in when a report is made.
+                </>
+            }
+        >
+            <Section title="Offer variables">
+                <Text>
+                    Pass a <Code>variablesSource</Code> and the editor gains a Variables panel and “Map with variable”, which turns selected
+                    text into a tag. Without one, those controls stay hidden.
+                </Text>
+                <CodeBlock
+                    code={`
 <ReportEditor
   variablesSource={{
     variables: [
@@ -24,27 +28,31 @@ export const VariablesPage = () => (
     onCreateVariable: (request) => api.createVariable(request),
   }}
 />`}
-            />
-            <PropsTable
-                head="Field"
-                rows={[
-                    ['variables', 'Variable[]', 'The list to choose from.'],
-                    ['isLoading, error', 'boolean', 'What the panel shows while the list loads or fails.'],
-                    ['onCreateVariable', '(request) => Promise<Variable>', 'Saves a new variable. Reject to show your error in the form.'],
-                    ['entityTypes', 'string[]', 'Choices for the new variable’s entity type.'],
-                    ['emptyText', 'string', 'Shown when the list is empty.'],
-                    ['headerActions', 'ReactNode', 'Extra controls in the panel’s header.'],
-                ]}
-            />
-        </Section>
+                />
+                <PropsTable
+                    head="Field"
+                    rows={[
+                        { name: 'variables', type: 'Variable[]', description: 'The list to choose from.' },
+                        { name: 'isLoading, error', type: 'boolean', description: 'What the panel shows while the list loads or fails.' },
+                        {
+                            name: 'onCreateVariable',
+                            type: '(request) => Promise<Variable>',
+                            description: 'Saves a new variable. Reject to show your error in the form.',
+                        },
+                        { name: 'entityTypes', type: 'string[]', description: 'Choices for the new variable’s entity type.' },
+                        { name: 'emptyText', type: 'string', description: 'Shown when the list is empty.' },
+                        { name: 'headerActions', type: 'ReactNode', description: 'Extra controls in the panel’s header.' },
+                    ]}
+                />
+            </Section>
 
-        <Section title="Fill them in">
-            <Text>
-                <Code>fillVariables</Code> replaces tags in the body, headers, footers and text boxes, by name or id. Values are
-                added as text, so they cannot inject markup. Tags without a value are left as they are.
-            </Text>
-            <Snippet
-                code={`
+            <Section title="Fill them in">
+                <Text>
+                    <Code>fillVariables</Code> replaces tags in the body, headers, footers and text boxes, by name or id. Values are added
+                    as text, so they cannot inject markup. Tags without a value are left as they are.
+                </Text>
+                <CodeBlock
+                    code={`
 import { fillVariables } from 'kvmb-report-editor';
 
 const report = fillVariables(template, {
@@ -53,8 +61,9 @@ const report = fillVariables(template, {
 });
 
 <ReportEditor key={reportId} initialDocument={report} />`}
-            />
-            <Text>It uses the browser’s DOM parser, so call it in the browser.</Text>
-        </Section>
-    </>
-);
+                />
+                <Text>It uses the browser’s DOM parser, so call it in the browser.</Text>
+            </Section>
+        </Page>
+    );
+}

@@ -122,13 +122,18 @@ VITE_PDF_URL=/api/export/pdf npm run dev
 
 In PowerShell, set the variable first: `$env:VITE_PDF_URL = '/api/export/pdf'`.
 
+The layout follows the KVMB Data Table package. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the details.
+
 | Folder | Contents |
 | --- | --- |
-| `src/editor` | Editing surface, ribbon, pagination and dialogs |
-| `src/word` | `.docx` import and export |
-| `src/pdf` | Gotenberg client and print fallback |
-| `src/excel` | `.xlsx` import and export |
-| `src/server` | Node helpers and the export route |
+| `src/core` | `ReportEditor`, `AdvancedEditor`, the provider, the document model, editor types and constants |
+| `src/components` | Mantine UI: ribbon, dialogs, panels, canvas layers, status bar, pictograms |
+| `src/features` | Editing logic without UI: pagination, numbering, tables, variables, Word import rules and more |
+| `src/export` | `word`, `pdf`, `excel` entry points, and the document export contract |
+| `src/adapters` | `server`: Node helpers and the export route |
+| `src/hooks`, `src/utils` | Shared React hooks and small helpers |
+| `src/styles` | The editor stylesheet, shipped as `styles.css` |
+| `examples` | Sample data, the live demos used by the docs, and the export server |
 | `docs` | Docs site and playground |
 
 ## Limits

@@ -1,165 +1,361 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
-import type { ComponentType } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import {
     ActionIcon,
-    Anchor,
     AppShell,
-    Badge,
-    Burger,
     Center,
     Group,
     Loader,
-    NavLink,
     ScrollArea,
+    Stack,
     Text,
+    TextInput,
+    Tooltip,
+    UnstyledButton,
+    em,
     useComputedColorScheme,
     useMantineColorScheme,
+    useMantineTheme,
 } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
+import { useHotkeys, useLocalStorage, useMediaQuery } from '@mantine/hooks';
 import {
-    IconBraces,
     IconBrandGithub,
-    IconCode,
-    IconFileTypeDocx,
-    IconFileTypePdf,
-    IconFileTypeXls,
+    IconChevronDown,
+    IconHome,
+    IconLayoutSidebarLeftCollapse,
+    IconLayoutSidebarLeftExpand,
     IconMoon,
-    IconPencil,
-    IconRocket,
-    IconServer,
+    IconSearch,
     IconSun,
+    IconX,
 } from '@tabler/icons-react';
-
 import pkg from '../../package.json';
-import { GettingStarted } from './pages/GettingStarted';
-import { WordPage } from './pages/WordPage';
-import { PdfPage } from './pages/PdfPage';
-import { ExcelPage } from './pages/ExcelPage';
-import { VariablesPage } from './pages/VariablesPage';
-import { ServerPage } from './pages/ServerPage';
-import { ApiPage } from './pages/ApiPage';
+import { allPages, docSections, getPageBySlug, homePage } from './docsConfig';
+import { HOME_SLUG, legacyTarget, pagePath, slugFromPath } from './site';
+import { CurrentSlug } from './components/Doc';
+import { BrandMark } from './components/BrandMark';
+import { DocsSearchModal } from './components/DocsSearchModal';
+import { TableOfContents } from './components/TableOfContents';
 
-const Playground = lazy(() => import('./pages/Playground'));
+const sectionId = (label: string) => `docs-nav-${label.toLowerCase().replace(/\W+/g, '-')}`;
 
-const REPO = 'https://github.com/KathiravanBCS/kvmb_report_editor';
+export function App({ initialSlug }: { initialSlug: string }) {
+    const [slug, setSlug] = useState(initialSlug);
+    const [searchOpened, setSearchOpened] = useState(false);
+    const [navFilter, setNavFilter] = useState('');
+    const theme = useMantineTheme();
+    const mobile = useMediaQuery(`(max-width: ${em(theme.breakpoints.sm)})`) ?? false;
+    const [mobileOpened, setMobileOpened] = useState(false);
+    const [desktopHidden, setDesktopHidden] = useLocalStorage({ key: 'docs-nav-hidden', defaultValue: false });
+    const [collapsedSections, setCollapsedSections] = useLocalStorage<string[]>({ key: 'docs-nav-collapsed', defaultValue: [] });
 
-const PAGES: { id: string; label: string; icon: typeof IconCode; page: ComponentType }[] = [
-    { id: 'start', label: 'Getting started', icon: IconRocket, page: GettingStarted },
-    { id: 'playground', label: 'Playground', icon: IconPencil, page: Playground },
-    { id: 'word', label: 'Word import and export', icon: IconFileTypeDocx, page: WordPage },
-    { id: 'pdf', label: 'PDF and Gotenberg', icon: IconFileTypePdf, page: PdfPage },
-    { id: 'excel', label: 'Excel tables', icon: IconFileTypeXls, page: ExcelPage },
-    { id: 'variables', label: 'Template variables', icon: IconBraces, page: VariablesPage },
-    { id: 'server', label: 'Server helpers', icon: IconServer, page: ServerPage },
-    { id: 'api', label: 'API reference', icon: IconCode, page: ApiPage },
-];
+    const navVisible = mobile ? mobileOpened : !desktopHidden;
+    const toggleNav = () => (mobile ? setMobileOpened((o) => !o) : setDesktopHidden((h) => !h));
+    const closeMobile = () => setMobileOpened(false);
+    const toggleSection = (label: string) =>
+        setCollapsedSections((list) => (list.includes(label) ? list.filter((l) => l !== label) : [...list, label]));
 
-const readPage = () => PAGES.find(({ id }) => `#/${id}` == window.location.hash) ?? PAGES[0];
+    useHotkeys([
+        ['mod+B', toggleNav],
+        ['mod+K', () => setSearchOpened(true)],
+    ]);
 
-const ColorSchemeToggle = () => {
-    const { setColorScheme } = useMantineColorScheme();
+    const { toggleColorScheme } = useMantineColorScheme();
     const scheme = useComputedColorScheme('light');
 
-    return (
-        <ActionIcon
-            variant="default"
-            size="lg"
-            aria-label={scheme == 'dark' ? 'Use light mode' : 'Use dark mode'}
-            onClick={() => setColorScheme(scheme == 'dark' ? 'light' : 'dark')}
-        >
-            {scheme == 'dark' ? <IconSun size={18} /> : <IconMoon size={18} />}
-        </ActionIcon>
-    );
-};
-
-export const App = () => {
-    const [current, setCurrent] = useState(readPage);
-    const [menuOpen, menu] = useDisclosure(false);
-    const Page = current.page;
+    const navigate = (nextSlug: string) => {
+        window.history.pushState(null, '', pagePath(nextSlug));
+        setSlug(nextSlug);
+        closeMobile();
+        window.scrollTo({ top: 0 });
+    };
 
     useEffect(() => {
-        const onHashChange = () => {
-            setCurrent(readPage());
-            window.scrollTo(0, 0);
+        // Back, forward, and old `#/page` links.
+        const onPopState = () => {
+            const moved = legacyTarget(window.location.hash);
+            if (moved) window.history.replaceState(null, '', moved);
+            setSlug(slugFromPath(window.location.pathname));
+            if (!window.location.hash) window.scrollTo({ top: 0 });
         };
 
-        window.addEventListener('hashchange', onHashChange);
-        return () => window.removeEventListener('hashchange', onHashChange);
+        // Links between pages are ordinary links; a plain click changes the page without a reload.
+        const onClick = (event: MouseEvent) => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const link = event.target instanceof Element ? event.target.closest('a') : null;
+            if (!link || link.target || link.hasAttribute('download') || link.origin !== window.location.origin) return;
+            if (link.hash || !allPages.some((p) => p.slug === slugFromPath(link.pathname))) return;
+            event.preventDefault();
+            if (link.href !== window.location.href) window.history.pushState(null, '', link.href);
+            setSlug(slugFromPath(link.pathname));
+            window.scrollTo({ top: 0 });
+        };
+
+        window.addEventListener('popstate', onPopState);
+        document.addEventListener('click', onClick);
+        return () => {
+            window.removeEventListener('popstate', onPopState);
+            document.removeEventListener('click', onClick);
+        };
     }, []);
 
+    // Copied section links (`/sorting#example`): the section exists only once the page has rendered.
     useEffect(() => {
-        document.title = `${current.label} · KVMB Report Editor`;
-    }, [current]);
+        const id = window.location.hash.slice(1);
+        if (id) document.getElementById(id)?.scrollIntoView();
+    }, []);
 
-    const isPlayground = current.id == 'playground';
+    const page = getPageBySlug(slug);
+    const Current = page.component;
+
+    useEffect(() => {
+        document.title = page.slug === homePage.slug ? 'KVMB Report Editor' : `${page.label} · KVMB Report Editor`;
+    }, [page]);
+
+    // Navigating to a page inside a collapsed section automatically opens that section.
+    const currentSection = page.section;
+    useEffect(() => {
+        if (currentSection) {
+            setCollapsedSections((list) => (list.includes(currentSection) ? list.filter((l) => l !== currentSection) : list));
+        }
+    }, [currentSection, setCollapsedSections]);
+
+    const filteredSections = useMemo(() => {
+        const q = navFilter.trim().toLowerCase();
+        if (!q) return docSections;
+        return docSections
+            .map((sec) => ({
+                ...sec,
+                pages: sec.pages.filter((p) => `${p.label} ${p.description} ${(p.keywords ?? []).join(' ')}`.toLowerCase().includes(q)),
+            }))
+            .filter((sec) => sec.pages.length > 0);
+    }, [navFilter]);
+
+    const homeVisible = useMemo(() => {
+        const q = navFilter.trim().toLowerCase();
+        return !q || `${homePage.label} ${homePage.description} ${(homePage.keywords ?? []).join(' ')}`.toLowerCase().includes(q);
+    }, [navFilter]);
+
+    const navLabel = `${navVisible ? 'Hide' : 'Show'} navigation`;
 
     return (
         <AppShell
-            header={{ height: 56 }}
-            navbar={{ width: 250, breakpoint: 'sm', collapsed: { mobile: !menuOpen, desktop: isPlayground && !menuOpen } }}
-            padding={isPlayground ? 0 : 'md'}
+            header={{ height: 60 }}
+            navbar={{ width: 276, breakpoint: 'sm', collapsed: { mobile: !mobileOpened, desktop: desktopHidden } }}
+            padding={0}
+            transitionDuration={160}
         >
-            <AppShell.Header>
-                <Group h="100%" px="md" justify="space-between" wrap="nowrap">
+            <AppShell.Header className="docs-header">
+                <div className="docs-header-inner">
                     <Group gap="sm" wrap="nowrap">
-                        <Burger
-                            opened={menuOpen}
-                            onClick={menu.toggle}
-                            size="sm"
-                            hiddenFrom={isPlayground ? undefined : 'sm'}
-                            aria-label="Menu"
-                        />
-                        <Anchor href="#/start" underline="never" c="inherit">
-                            <Text fw={700} style={{ whiteSpace: 'nowrap' }}>
-                                KVMB Report Editor
-                            </Text>
-                        </Anchor>
-                        <Badge variant="light" tt="none" visibleFrom="xs">
-                            v{pkg.version}
-                        </Badge>
+                        <Tooltip label={`${navLabel} (Ctrl+B)`} position="bottom-start" withArrow>
+                            <ActionIcon
+                                variant="subtle"
+                                color="gray"
+                                size="lg"
+                                onClick={toggleNav}
+                                aria-label={navLabel}
+                                aria-expanded={navVisible}
+                                aria-controls="docs-navigation"
+                                data-testid="nav-toggle"
+                            >
+                                {navVisible ? <IconLayoutSidebarLeftCollapse size={19} /> : <IconLayoutSidebarLeftExpand size={19} />}
+                            </ActionIcon>
+                        </Tooltip>
+
+                        <a href={pagePath(HOME_SLUG)} className="docs-brand">
+                            <BrandMark />
+                            <span className="docs-brand-text">kvmb-report-editor</span>
+                        </a>
                     </Group>
-                    <Group gap="xs" wrap="nowrap">
-                        <ActionIcon component="a" href={REPO} target="_blank" rel="noreferrer" variant="default" size="lg" aria-label="GitHub">
-                            <IconBrandGithub size={18} />
-                        </ActionIcon>
-                        <ColorSchemeToggle />
+
+                    <nav className="docs-top-nav" aria-label="Primary">
+                        <a
+                            href={pagePath(HOME_SLUG)}
+                            className="docs-top-link"
+                            data-active={(page.section !== 'Reference' && page.slug !== 'playground') || undefined}
+                        >
+                            Docs
+                        </a>
+                        <a href={pagePath('playground')} className="docs-top-link" data-active={page.slug === 'playground' || undefined}>
+                            Playground
+                        </a>
+                        <a href={pagePath('server')} className="docs-top-link" data-active={page.slug === 'server' || undefined}>
+                            Server
+                        </a>
+                        <a href={pagePath('api')} className="docs-top-link" data-active={page.slug === 'api' || undefined}>
+                            API
+                        </a>
+                    </nav>
+
+                    <Group gap={8} wrap="nowrap">
+                        <UnstyledButton
+                            className="docs-search-trigger"
+                            onClick={() => setSearchOpened(true)}
+                            aria-label="Search documentation (Ctrl+K)"
+                        >
+                            <Group gap={8} wrap="nowrap">
+                                <IconSearch size={14} stroke={1.8} />
+                                <span className="docs-search-trigger-label">Search docs…</span>
+                            </Group>
+                            <span className="docs-kbd docs-search-trigger-kbd">Ctrl K</span>
+                        </UnstyledButton>
+
+                        <Tooltip label={`Switch to ${scheme === 'dark' ? 'light' : 'dark'} mode`} withArrow>
+                            <ActionIcon
+                                variant="default"
+                                size="lg"
+                                onClick={toggleColorScheme}
+                                aria-label="Toggle color scheme"
+                                data-testid="color-scheme-toggle"
+                            >
+                                {scheme === 'dark' ? <IconSun size={18} /> : <IconMoon size={18} />}
+                            </ActionIcon>
+                        </Tooltip>
+
+                        <Tooltip label="GitHub repository" withArrow>
+                            <ActionIcon
+                                component="a"
+                                href="https://github.com/KathiravanBCS/kvmb_report_editor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                variant="default"
+                                size="lg"
+                                aria-label="GitHub repository"
+                            >
+                                <IconBrandGithub size={18} />
+                            </ActionIcon>
+                        </Tooltip>
                     </Group>
-                </Group>
+                </div>
             </AppShell.Header>
 
-            <AppShell.Navbar p="xs">
-                <ScrollArea>
-                    {PAGES.map(({ id, label, icon: Icon }) => (
-                        <NavLink
-                            key={id}
-                            href={`#/${id}`}
-                            label={label}
-                            active={id == current.id}
-                            leftSection={<Icon size={18} stroke={1.6} />}
-                            onClick={menu.close}
-                            style={{ borderRadius: 'var(--mantine-radius-sm)' }}
-                        />
-                    ))}
+            <AppShell.Navbar id="docs-navigation" aria-label="Documentation" className="docs-navbar">
+                <div className="docs-nav-filter-wrap">
+                    <TextInput
+                        value={navFilter}
+                        onChange={(e) => setNavFilter(e.currentTarget.value)}
+                        placeholder="Filter pages…"
+                        leftSection={<IconSearch size={14} />}
+                        rightSection={
+                            navFilter ? (
+                                <ActionIcon
+                                    variant="subtle"
+                                    color="gray"
+                                    size="xs"
+                                    onClick={() => setNavFilter('')}
+                                    aria-label="Clear filter"
+                                >
+                                    <IconX size={12} />
+                                </ActionIcon>
+                            ) : null
+                        }
+                        size="xs"
+                        aria-label="Filter navigation pages"
+                    />
+                </div>
+
+                <ScrollArea type="hover" scrollbarSize={6} px={10} py={6} flex={1}>
+                    {homeVisible && (
+                        <UnstyledButton
+                            component="a"
+                            href={pagePath(homePage.slug)}
+                            className="docs-nav-link docs-nav-home"
+                            data-active={page.slug === homePage.slug || undefined}
+                            onClick={closeMobile}
+                            aria-current={page.slug === homePage.slug ? 'page' : undefined}
+                        >
+                            <IconHome size={16} stroke={1.8} aria-hidden />
+                            {homePage.label}
+                        </UnstyledButton>
+                    )}
+                    {filteredSections.length === 0 && !homeVisible ? (
+                        <Stack align="center" gap={4} py="xl">
+                            <Text size="xs" c="dimmed">
+                                No pages match “{navFilter}”
+                            </Text>
+                        </Stack>
+                    ) : (
+                        filteredSections.map((section) => {
+                            const forceOpen = navFilter.trim().length > 0;
+                            const open = forceOpen || !collapsedSections.includes(section.label);
+                            const id = sectionId(section.label);
+                            return (
+                                <div key={section.label}>
+                                    <UnstyledButton
+                                        className="docs-nav-section"
+                                        onClick={() => toggleSection(section.label)}
+                                        aria-expanded={open}
+                                        aria-controls={open ? id : undefined}
+                                        data-collapsed={!open || undefined}
+                                    >
+                                        <Text component="span" fw={700} size="xs">
+                                            {section.label}
+                                        </Text>
+                                        <IconChevronDown size={14} className="docs-nav-chevron" aria-hidden />
+                                    </UnstyledButton>
+
+                                    {open && (
+                                        <div id={id} className="docs-nav-list">
+                                            {section.pages.map((p) => (
+                                                <UnstyledButton
+                                                    key={p.slug}
+                                                    component="a"
+                                                    href={pagePath(p.slug)}
+                                                    className="docs-nav-link"
+                                                    data-active={p.slug === page.slug || undefined}
+                                                    onClick={closeMobile}
+                                                    aria-current={p.slug === page.slug ? 'page' : undefined}
+                                                >
+                                                    {p.label}
+                                                </UnstyledButton>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })
+                    )}
                 </ScrollArea>
+
+                <div className="docs-nav-footer">
+                    <Group justify="space-between">
+                        <span>v{pkg.version}</span>
+                        <a
+                            href="https://github.com/KathiravanBCS/kvmb_report_editor"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ color: 'var(--docs-text-muted)', textDecoration: 'none' }}
+                        >
+                            GitHub
+                        </a>
+                    </Group>
+                </div>
             </AppShell.Navbar>
 
-            <AppShell.Main>
-                <Suspense
-                    fallback={
-                        <Center h={300}>
-                            <Loader />
-                        </Center>
-                    }
-                >
-                    {isPlayground ? (
-                        <Page />
-                    ) : (
-                        <div className="docs-main">
-                            <Page />
-                        </div>
-                    )}
-                </Suspense>
+            <AppShell.Main className="docs-main">
+                <CurrentSlug.Provider value={page.slug}>
+                    <Suspense
+                        fallback={
+                            <Center h={300}>
+                                <Loader />
+                            </Center>
+                        }
+                    >
+                        {page.fullBleed ? (
+                            <Current key={page.slug} />
+                        ) : (
+                            <div className="docs-layout">
+                                <div className="docs-content">
+                                    <Current key={page.slug} />
+                                </div>
+                                <TableOfContents pageKey={page.slug} />
+                            </div>
+                        )}
+                    </Suspense>
+                </CurrentSlug.Provider>
             </AppShell.Main>
+
+            <DocsSearchModal opened={searchOpened} onClose={() => setSearchOpened(false)} onNavigate={navigate} />
         </AppShell>
     );
-};
+}
